@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="nl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F8F4EE">
+<meta name="description" content="A2 woordenschat: Oefen dagelijks leven en advies. Drie niveaus en printbaar werkblad.">
+<title>A2 · Dagelijks leven en advies | TouwTaal NT2</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.practice{max-width:860px;margin:0 auto}.practice-card{background:var(--nav);border:1px solid var(--line);border-radius:22px;padding:clamp(1rem,3.8vw,2rem);margin:1.2rem 0}
+.levels,.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.levels button,.actions button,.answer,.tiles button{min-height:48px;padding:.75rem 1rem;border:2px solid var(--lavender);border-radius:12px;background:white;color:var(--ink);font:700 1rem 'DM Sans',Arial,sans-serif;cursor:pointer}
+.levels button[aria-pressed=true],.actions .primary{background:var(--purple);border-color:var(--purple);color:white}
+.levels button:focus-visible,.actions button:focus-visible,.answer:focus-visible,.tiles button:focus-visible,.fill:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.levels button:hover,.answer:hover:not(:disabled),.tiles button:hover:not(:disabled){border-color:var(--purple)}
+.answer{display:block;width:100%;text-align:left;margin:.65rem 0}.answer.correct{background:#e7f4eb;border-color:#42845c}.answer.wrong{background:#f9e8eb;border-color:#b65e63}.answer:disabled,.tiles button:disabled{cursor:default;opacity:.85}
+.prompt{white-space:pre-line;font:800 clamp(1.12rem,3vw,1.45rem)/1.4 Manrope,Arial,sans-serif;margin:1.25rem 0}
+.steps{font-weight:700;color:var(--muted)}.bar{height:11px;background:var(--line);border-radius:100px;overflow:hidden;margin:.55rem 0 1rem}.bar span{display:block;width:0;height:100%;background:var(--purple);transition:width .2s}
+.feedback{padding:1rem;background:var(--art);border-left:5px solid var(--purple);border-radius:10px;margin-top:1rem;min-height:3rem}.feedback:empty{display:none}
+.fill{width:min(100%,360px);border:2px solid var(--lavender);border-radius:12px;padding:.75rem;font:600 1.12rem 'DM Sans',Arial,sans-serif;min-height:48px}.tiles,.ordered{display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0}
+.ordered{min-height:54px;padding:.65rem;border:2px dashed var(--lavender);border-radius:12px;background:white;align-items:center;font-weight:700;overflow-wrap:anywhere}.tiles button{background:var(--art);padding:.6rem .85rem}
+.actions button:disabled{opacity:.52;cursor:not-allowed}
+#open-response{display:block;width:100%;min-height:150px;resize:vertical;padding:.8rem;border:2px solid var(--lavender);border-radius:12px;font:500 1rem/1.55 'DM Sans',Arial,sans-serif}
+#open-response:focus-visible{outline:3px solid var(--deep);outline-offset:3px}#context-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}#context-bar button{min-height:42px;padding:.4rem .7rem;border:2px solid var(--lavender);border-radius:10px;background:#fff;color:var(--deep);font:700 .95rem 'DM Sans',Arial,sans-serif;cursor:pointer}#context-bar button[aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}#context-text{white-space:pre-line;background:var(--art);padding:.85rem;border-radius:10px;margin:1rem 0}
+@media(max-width:600px){#context-bar{align-items:stretch}}.hint{color:var(--muted);font-size:.95rem}.icon-label{font-size:1.2rem;margin-right:.35rem}.print-only{display:none}
+@media print{
+ @page{size:A4;margin:14mm 16mm}
+ html,body{margin:0!important;padding:0!important;background:white!important;color:#111!important;font:11pt/1.3 Arial,sans-serif!important}
+ .site-header,.hero,.footer,.breadcrumbs,.practice-card:not(.print-only){display:none!important}
+ .wrap,.practice{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+ .practice-card.print-only{display:block!important;padding:0!important;margin:0!important;background:white!important;border:0!important;border-radius:0!important}
+ .print-only h2{font:700 17pt Arial,sans-serif!important;margin:0 0 3mm!important}
+ .print-only .print-detail{margin:0 0 3mm!important}
+ .print-question{break-inside:avoid!important;margin:0 0 2.1mm!important}
+ .print-question p{white-space:pre-line!important;font-size:10.5pt!important;margin:0 0 2mm!important}
+ .print-options{font:10pt/1.45 Arial,sans-serif!important;margin-left:5mm}
+ .print-options span{display:inline-block;margin-right:6mm}
+ .print-line{border-bottom:1px solid #777;height:8mm}
+ .print-question.open-task .print-line{height:7mm;margin-bottom:1.5mm}
+ .print-question.open-task p{font-size:9.6pt!important}
+}
+#answer-area label{display:block;margin:0 0 .8rem;font-weight:700}#answer-area .fill{display:block;max-width:100%;margin:0 0 .4rem 0}
+.prompt-listen{display:flex;align-items:flex-start;gap:.8rem;flex-wrap:wrap}.prompt-listen .prompt{flex:1 1 100%;margin-bottom:.25rem}.prompt-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.15rem 0 .6rem}.answer-row{display:flex;align-items:stretch;gap:.6rem;margin:.6rem 0;min-width:0}.answer-row .answer{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}.sound-button{flex:none;min-height:48px;padding:.6rem .85rem;background:var(--art);color:var(--deep);border:2px solid var(--lavender);border-radius:12px;font:750 .95rem "DM Sans",Arial,sans-serif;cursor:pointer}.sound-button:hover{border-color:var(--purple)}.sound-button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}.correct-audio{margin:.7rem 0 .1rem}@media(max-width:550px){.answer-row{gap:.35rem}.sound-button{font-size:.84rem;padding:.45rem .55rem}.answer-row .answer{padding:.55rem .6rem}}
+</style></head>
+<body>
+<a class="skip" href="#inhoud">Ga naar inhoud</a>
+<header class="site-header"><nav class="nav" aria-label="Hoofdnavigatie"><a class="site-label" href="../../index.html"><img src="https://touwtaal.github.io/assets/logo.jpg" alt="TouwTaal" style="height:45px;max-width:155px;object-fit:contain"> <span>NT2-oefeningen</span></a><div class="navlinks"><a href="../../index.html">Alle niveaus</a><a href="https://touwtaal.github.io/">TouwTaal</a></div></nav></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Niveau A2</div><h1>Dagelijks leven en advies</h1><p>Oefen dagelijks leven en advies.</p></div></section>
+<main class="wrap" id="inhoud"><div class="practice"><div class="breadcrumbs"><a href="../../index.html">Alle niveaus</a> / <a href="../index.html">A2</a> / Dagelijks leven en advies</div>
+<section class="practice-card"><span class="pill">A2 · Woordenschat</span><h2>Wat ga je oefenen?</h2><p>Je oefent dagelijks leven en advies. Bij uitdaging spreek of schrijf je zelf.</p><h3>Kies een moeilijkheid</h3><div id="levels" class="levels" role="group" aria-label="Kies moeilijkheid"><button type="button" data-level="basis" aria-pressed="true">1 · Basis</button><button type="button" data-level="gemiddeld" aria-pressed="false">2 · Gemiddeld</button><button type="button" data-level="uitdaging" aria-pressed="false">3 · Uitdaging</button></div>
+<p class="hint">10 vragen per niveau. Kies het antwoord, vul een woord in of maak een zin.</p></section>
+<section class="practice-card" aria-label="Interactieve oefening"><div class="steps" id="step">Vraag 1 van 10</div>
+<div class="bar" id="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fillbar"></span></div>
+<div id="context-bar" hidden><span>Instructions:</span><button type="button" data-context-lang="en" aria-pressed="true">English</button><button type="button" data-context-lang="es" aria-pressed="false">Español</button></div><p id="context-text" hidden></p><div class="prompt-listen"><p class="prompt" id="prompt"></p></div><div class="prompt-actions" id="prompt-audio"></div><p class="hint" id="audio-status" role="status" aria-live="polite"></p><div id="answer-area"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button type="button" id="check" class="primary" hidden>Controleer</button><button type="button" id="next" class="primary" disabled>Volgende vraag</button><button type="button" id="retry">Opnieuw beginnen</button><button type="button" id="print">Print werkblad</button></div>
+</section>
+<section class="practice-card print-only" aria-label="Printbaar werkblad"><h2>Werkblad A2 · Dagelijks leven en advies</h2><p class="print-detail" id="print-level">Basis</p><p class="print-detail">Naam: _________________________________ Datum: ________________</p><div id="print-questions"></div></section>
+</div></main>
+<footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer>
+<script src="../../assets/speech.js?v=20261128-review1"></script>
+<script>
+(function(){
+"use strict";
+const bank={"basis":[{"type":"choice","q":"Hoe gaat het op je werk?","spoken":"Hoe gaat het op je werk?","options":["Goed, ik heb leuke collega's.","Ik ga met de fiets.","Om negen uur."],"good":0,"why":"Dit antwoord past bij de vraag: Goed, ik heb leuke collega's."},{"type":"choice","q":"Wat studeer je?","spoken":"Wat studeer je?","options":["Ik studeer in de avond.","Ik studeer verpleegkunde.","Ik woon in Utrecht."],"good":1,"why":"Dit antwoord past bij de vraag: Ik studeer verpleegkunde."},{"type":"choice","q":"Ik slaap slecht. Wat kan ik doen?","spoken":"Ik slaap slecht. Wat kan ik doen?","options":["Je kunt meer koffie drinken voor het slapen.","Je kunt harder praten.","Je kunt eerder naar bed gaan."],"good":2,"why":"Dit antwoord past bij de vraag: Je kunt eerder naar bed gaan."},{"type":"choice","q":"Wat doet Sara nu?","spoken":"Wat doet Sara nu?","options":["Ze is aan het koken.","Ze kookte gisteren.","Ze gaat morgen koken."],"good":0,"why":"Dit antwoord past bij de vraag: Ze is aan het koken."},{"type":"choice","q":"Ik begrijp deze opdracht niet.","spoken":"Ik begrijp deze opdracht niet.","options":["Lever hem meteen in.","Vraag je docent om uitleg.","Ga naar de supermarkt."],"good":1,"why":"Dit antwoord past bij de vraag: Vraag je docent om uitleg."},{"type":"choice","q":"Hoe was je weekend?","spoken":"Hoe was je weekend?","options":["Ik werk op dinsdag.","Volgende week ga ik weg.","Rustig, ik heb veel gelezen."],"good":2,"why":"Dit antwoord past bij de vraag: Rustig, ik heb veel gelezen."},{"type":"choice","q":"Ik wil beter Nederlands spreken.","spoken":"Ik wil beter Nederlands spreken.","options":["Oefen elke dag met iemand.","Schrijf nooit iets op.","Vermijd alle gesprekken."],"good":0,"why":"Dit antwoord past bij de vraag: Oefen elke dag met iemand."},{"type":"choice","q":"Heb je het druk vandaag?","spoken":"Heb je het druk vandaag?","options":["Ik ben gisteren vrij geweest.","Ja, ik heb veel afspraken.","Mijn afspraak was leuk."],"good":1,"why":"Dit antwoord past bij de vraag: Ja, ik heb veel afspraken."},{"type":"fill","q":"Hoe gaat het op je werk?\nGoed, ik heb leuke ___.","answers":["collega's"],"show":"collega's","why":"Een mogelijk passend antwoord is: Goed, ik heb leuke collega's."},{"type":"fill","q":"Wat studeer je?\nIk studeer ___.","answers":["verpleegkunde"],"show":"verpleegkunde","why":"Een mogelijk passend antwoord is: Ik studeer verpleegkunde."}],"gemiddeld":[{"type":"choice","q":"Ik begrijp deze opdracht niet.","spoken":"Ik begrijp deze opdracht niet.","options":["Lever hem meteen in.","Vraag je docent om uitleg.","Ga naar de supermarkt."],"good":1,"why":"Dit antwoord past bij de vraag: Vraag je docent om uitleg."},{"type":"choice","q":"Hoe was je weekend?","spoken":"Hoe was je weekend?","options":["Ik werk op dinsdag.","Volgende week ga ik weg.","Rustig, ik heb veel gelezen."],"good":2,"why":"Dit antwoord past bij de vraag: Rustig, ik heb veel gelezen."},{"type":"choice","q":"Ik wil beter Nederlands spreken.","spoken":"Ik wil beter Nederlands spreken.","options":["Oefen elke dag met iemand.","Schrijf nooit iets op.","Vermijd alle gesprekken."],"good":0,"why":"Dit antwoord past bij de vraag: Oefen elke dag met iemand."},{"type":"choice","q":"Heb je het druk vandaag?","spoken":"Heb je het druk vandaag?","options":["Ik ben gisteren vrij geweest.","Ja, ik heb veel afspraken.","Mijn afspraak was leuk."],"good":1,"why":"Dit antwoord past bij de vraag: Ja, ik heb veel afspraken."},{"type":"fill","q":"Ik slaap slecht. Wat kan ik doen?\nJe kunt eerder naar bed ___.","answers":["gaan"],"show":"gaan","why":"Een mogelijk passend antwoord is: Je kunt eerder naar bed gaan."},{"type":"fill","q":"Wat doet Sara nu?\nZe is aan het ___.","answers":["koken"],"show":"koken","why":"Een mogelijk passend antwoord is: Ze is aan het koken."},{"type":"fill","q":"Ik begrijp deze opdracht niet.\nVraag je docent om ___.","answers":["uitleg"],"show":"uitleg","why":"Een mogelijk passend antwoord is: Vraag je docent om uitleg."},{"type":"fill","q":"Hoe was je weekend?\nRustig, ik heb veel ___.","answers":["gelezen"],"show":"gelezen","why":"Een mogelijk passend antwoord is: Rustig, ik heb veel gelezen."},{"type":"open","q":"Hoe gaat het op je werk?","spoken":"Hoe gaat het op je werk?","mode":"speak","model":"Goed, ik heb leuke collega's.","examples":["Goed, ik heb leuke collega's."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Wat studeer je?","spoken":"Wat studeer je?","mode":"speak","model":"Ik studeer verpleegkunde.","examples":["Ik studeer verpleegkunde."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."}],"uitdaging":[{"type":"open","q":"Hoe gaat het op je werk?","spoken":"Hoe gaat het op je werk?","mode":"speak","model":"Goed, ik heb leuke collega's.","examples":["Goed, ik heb leuke collega's."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Wat studeer je?","spoken":"Wat studeer je?","mode":"speak","model":"Ik studeer verpleegkunde.","examples":["Ik studeer verpleegkunde."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Ik slaap slecht. Wat kan ik doen?","spoken":"Ik slaap slecht. Wat kan ik doen?","mode":"speak","model":"Je kunt eerder naar bed gaan.","examples":["Je kunt eerder naar bed gaan."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Wat doet Sara nu?","spoken":"Wat doet Sara nu?","mode":"speak","model":"Ze is aan het koken.","examples":["Ze is aan het koken."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Ik begrijp deze opdracht niet.","spoken":"Ik begrijp deze opdracht niet.","mode":"speak","model":"Vraag je docent om uitleg.","examples":["Vraag je docent om uitleg."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Hoe was je weekend?","spoken":"Hoe was je weekend?","mode":"speak","model":"Rustig, ik heb veel gelezen.","examples":["Rustig, ik heb veel gelezen."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Ik wil beter Nederlands spreken.","spoken":"Ik wil beter Nederlands spreken.","mode":"speak","model":"Oefen elke dag met iemand.","examples":["Oefen elke dag met iemand."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Heb je het druk vandaag?","spoken":"Heb je het druk vandaag?","mode":"speak","model":"Ja, ik heb veel afspraken.","examples":["ik heb veel afspraken."],"why":"Geef een begrijpelijk antwoord dat past bij de vraag. Je mag andere passende informatie geven."},{"type":"open","q":"Schrijf een kort bericht over dagelijks leven en advies. Vertel wat je wilt en stel een vraag.","mode":"write","model":"Ze is aan het koken. Hoe gaat het op je werk?","examples":["Rustig, ik heb veel gelezen. Wat studeer je?"],"why":"Schrijf een begrijpelijk bericht met een mededeling en een passende vraag."},{"type":"open","q":"Voer een kort gesprek. Stel een vraag over dagelijks leven en advies en reageer op het antwoord.","mode":"speak","model":"Hoe gaat het op je werk? Goed, ik heb leuke collega's.","examples":["Wat studeer je? Ik studeer verpleegkunde."],"why":"Stel een passende vraag en reageer begrijpelijk."}]};
+const $=id=>document.getElementById(id);
+let level="basis",index=0,correct=0,openDone=0,openGood=0,openWrong=0,answered=false,chosenTiles=[],contextLang=new URLSearchParams(location.search).get("taal")==="es"?"es":"en";
+function spokenQuestion(item){if(item.spoken)return item.spoken;const quote=item.q.match(/[“"]([^”"]+)[”"]/);if(quote)return quote[1];return item.q.split("\n").map(s=>s.replace(/^[^:]{1,24}:\s*/,"").replace(/^[^\p{L}\p{N}]+/u,"").trim()).filter(Boolean).slice(-1)[0]||item.q}
+function say(text,slow){
+ if(window.TouwTaalSpeech){window.TouwTaalSpeech.play(text,{slow:!!slow,statusElement:$("audio-status")});return;}
+if(!String(text||"").trim())return;if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){$("audio-status").textContent="Audio is niet beschikbaar op dit apparaat. Lees de zin op het scherm.";return}const syn=window.speechSynthesis;syn.cancel();const u=new window.SpeechSynthesisUtterance(String(text).replace(/[_]{2,}/g," ").replace(/\s+/g," ").trim());u.lang="nl-NL";u.rate=slow?0.55:1.0;const voices=syn.getVoices();u.voice=voices.find(v=>v.lang.toLowerCase()==="nl-nl")||voices.find(v=>v.lang.toLowerCase().startsWith("nl"))||null;$("audio-status").textContent="";syn.speak(u)}
+function listenButton(text,label,slow){const b=document.createElement("button");b.type="button";b.className="sound-button";b.textContent=slow?"▶ Langzaam":"🔊 Luister";b.setAttribute("aria-label",label);b.title=label;b.addEventListener("click",()=>say(typeof text==="function"?text():text,slow));return b}
+function norm(v){return v.trim().toLocaleLowerCase("nl-NL").replace(/[.!?]+$/,"").replace(/\s+/g," ")}
+function showProgress(value){const pct=Math.round(value/bank[level].length*100);$("fillbar").style.width=pct+"%";$("progress").setAttribute("aria-valuenow",String(pct))}
+function valid(item){if(item.type==="choice")return item.options[item.good];if(item.type==="fill")return item.show;if(item.type==="open")return item.model;return item.answer.join(" ")}
+function mark(ok,item){
+ if(answered)return;answered=true;if(ok)correct++;
+ $("feedback").textContent=(ok?"Goed! ":"Nog niet. Goed is: "+valid(item)+". ")+item.why;
+ const audiobox=document.createElement("div");audiobox.className="correct-audio";audiobox.append(listenButton(valid(item),"Luister naar het goede antwoord",false));$("feedback").append(audiobox);
+ $("next").disabled=false;$("check").hidden=true;
+}
+function show(){
+ const items=bank[level],item=items[index];answered=false;chosenTiles=[];
+ $("step").textContent="Vraag "+(index+1)+" van "+items.length;showProgress(index);$("check").textContent="Controleer";
+ $("context-bar").hidden=!item.context;$("context-text").hidden=!item.context;if(item.context)$("context-text").textContent=item.context[contextLang];document.querySelectorAll("[data-context-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.contextLang===contextLang)));
+ $("prompt").textContent=item.q;$("prompt-audio").replaceChildren(listenButton(()=>spokenQuestion(item),"Luister naar de uitspraak",false),listenButton(()=>spokenQuestion(item),"Luister langzaam",true));$("audio-status").textContent="";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===items.length-1?"Bekijk resultaat":"Volgende vraag";$("check").hidden=true;
+ const zone=$("answer-area");zone.replaceChildren();
+ if(item.type==="choice"){
+  const buttons=[];item.options.forEach((option,n)=>{const row=document.createElement("div");row.className="answer-row";const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=option;buttons.push(b);
+   b.addEventListener("click",()=>{if(answered)return;const ok=n===item.good;buttons.forEach((k,i)=>{k.disabled=true;k.classList.toggle("correct",i===item.good);k.classList.toggle("wrong",i===n&&!ok)});mark(ok,item)});
+   row.append(b,listenButton(option,"Luister naar antwoord "+(n+1),false));zone.append(row)});
+ }else if(item.type==="open"){
+  const label=document.createElement("label");label.htmlFor="open-response";label.textContent=item.mode==="write"?"Schrijf je antwoord:":"Zeg je antwoord hardop. Schrijf het eventueel op:";zone.append(label);
+  const input=document.createElement("textarea");input.id="open-response";input.rows=5;input.autocomplete="off";zone.append(input);
+  const speak=listenButton(()=>input.value,"Luister naar jouw Nederlandse tekst",false);zone.append(speak);
+  $("check").hidden=false;$("check").textContent=item.mode==="speak"?"Ik heb het hardop gezegd · Bekijk voorbeeld":"Bekijk een voorbeeld";
+ }else if(item.type==="fill"){
+  const label=document.createElement("label");label.htmlFor="written-answer";label.textContent="Vul het woord in:";zone.append(label);
+  const input=document.createElement("input");input.id="written-answer";input.className="fill";input.type="text";input.autocomplete="off";input.spellcheck=false;zone.append(input);
+  $("check").hidden=false;$("check").disabled=false;
+  input.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!answered){ev.preventDefault();$("check").click()}});
+  zone.append(listenButton(()=>input.value,"Luister naar jouw antwoord",false));
+ }else{
+  const label=document.createElement("p");label.className="hint";label.textContent="Tik op de woorden. Maak de zin of vraag.";zone.append(label);
+  const out=document.createElement("div");out.className="ordered";out.id="ordered-text";out.textContent="Tik op de woorden.";zone.append(out);
+  const tiles=document.createElement("div");tiles.className="tiles";zone.append(tiles);
+  item.tiles.forEach((word,i)=>{const b=document.createElement("button");b.type="button";b.textContent=word;b.addEventListener("click",()=>{if(answered||b.disabled)return;b.disabled=true;chosenTiles.push({word,button:b});out.textContent=chosenTiles.map(x=>x.word).join(" ");});tiles.append(b)});
+  zone.append(listenButton(()=>chosenTiles.map(x=>x.word).join(" "),"Luister naar jouw zin",false));
+  const reset=document.createElement("button");reset.className="answer";reset.type="button";reset.textContent="Wis de zin";reset.addEventListener("click",()=>{if(answered)return;chosenTiles.forEach(x=>x.button.disabled=false);chosenTiles=[];out.textContent="Tik op de woorden."});zone.append(reset);
+  $("check").hidden=false;$("check").disabled=false;
+ }
+}
+function check(){if(answered)return;const item=bank[level][index];if(item.type==="choice")return;
+ let ok=false;
+ if(item.type==="open"){
+  const input=$("open-response");
+  if(item.mode==="write"&&!input.value.trim()){$("feedback").textContent="Schrijf eerst een paar zinnen.";return;}
+  input.readOnly=true;$("check").hidden=true;$("next").disabled=true;
+  if(!window.TouwTaalOpenReview){$("feedback").textContent="De antwoordcontrole is niet beschikbaar.";return;}
+  window.TouwTaalOpenReview.show({
+   container:$("feedback"),lang:contextLang,answer:input.value,
+   examples:[item.model,...(item.examples||[])],criteria:item.why,
+   listen:sentence=>listenButton(sentence,"Luister naar het voorbeeldantwoord",false),
+   onVote:ok=>{openDone++;if(ok)openGood++;else openWrong++;answered=true;$("next").disabled=false;}
+  });return;
+ }
+ if(item.type==="fill"){const input=$("written-answer");if(!input.value.trim()){$("feedback").textContent="Vul eerst een woord in.";return}ok=item.answers.map(norm).includes(norm(input.value));input.disabled=true}
+ else{if(chosenTiles.length!==item.tiles.length){$("feedback").textContent="Gebruik eerst alle woorden.";return}ok=chosenTiles.map(x=>x.word).join(" ")===item.answer.join(" ");}
+ mark(ok,item);
+}
+function finish(){
+ $("step").textContent="Klaar!";showProgress(bank[level].length);
+ const closed=bank[level].filter(t=>t.type!=="open").length;$("prompt-audio").replaceChildren();$("context-bar").hidden=true;$("context-text").hidden=true;$("prompt").textContent="Goed: "+(correct+openGood)+" · Fout: "+((closed-correct)+openWrong)+" · Open antwoorden beoordeeld: "+openDone+". (Gesloten: "+correct+"/"+closed+" goed.)";
+ $("answer-area").replaceChildren();$("feedback").textContent="Wil je verder oefenen? Kies een andere moeilijkheid of begin opnieuw.";
+ $("next").disabled=true;$("check").hidden=true;
+}
+function start(next){level=next;index=0;correct=0;openDone=0;openGood=0;openWrong=0;answered=false;document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===next)));makePrint();show();}
+function makePrint(){
+ const titles={basis:"1 · Basis",gemiddeld:"2 · Gemiddeld",uitdaging:"3 · Uitdaging"};
+ $("print-level").textContent=titles[level];$("print-questions").replaceChildren();
+ bank[level].forEach((item,n)=>{
+  const block=document.createElement("div");block.className="print-question";
+  const q=document.createElement("p");const strong=document.createElement("strong");strong.textContent=(n+1)+". ";q.append(strong,document.createTextNode((item.context?item.context[contextLang]+"\n":"")+item.q));block.append(q);
+  if(item.type==="choice"){const options=document.createElement("div");options.className="print-options";item.options.forEach((c,i)=>{const span=document.createElement("span");span.textContent="◯ "+c;options.append(span)});block.append(options)}
+  else if(item.type==="open"){block.classList.add("open-task");for(let line=0;line<(item.mode==="write"?3:2);line++){const div=document.createElement("div");div.className="print-line";block.append(div)}}
+  else if(item.type==="order"){const text=document.createElement("p");text.textContent=item.tiles.join(" · ");block.append(text);const line=document.createElement("div");line.className="print-line";block.append(line)}
+  else{const line=document.createElement("div");line.className="print-line";block.append(line)}
+  $("print-questions").append(block);
+ });
+}
+document.querySelectorAll("[data-context-lang]").forEach(b=>b.addEventListener("click",()=>{contextLang=b.dataset.contextLang;const item=bank[level][index];document.querySelectorAll("[data-context-lang]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(item.context)$("context-text").textContent=item.context[contextLang];makePrint()}));
+document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.level)));
+$("check").addEventListener("click",check);
+$("next").addEventListener("click",()=>{if(!answered)return;if(index===bank[level].length-1)finish();else{index++;show()}});
+$("retry").addEventListener("click",()=>start(level));
+$("print").addEventListener("click",()=>{window.print()});
+const requested=new URLSearchParams(location.search).get("niveau");start(requested&&bank[requested]?requested:"basis");
+})();
+</script></body></html>
