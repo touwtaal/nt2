@@ -46,7 +46,7 @@
  .print-options span{display:block!important;margin-bottom:.5mm!important}
 }
 .quiz-answer-row{display:flex;align-items:stretch;gap:.4rem}.quiz-answer-row .answer{flex:1;min-width:0;overflow-wrap:anywhere}.sound-button{flex:none;padding:.45rem .6rem;background:var(--art);color:var(--deep);border:1px solid var(--lavender);border-radius:8px;font:700 .84rem "DM Sans",Arial,sans-serif;cursor:pointer}.sound-button:hover{border-color:var(--purple)}.sound-button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.question>.sound-button{margin:0 0 .55rem}.result .sound-button{margin:.35rem 0 0}@media print{.sound-button{display:none!important}}
-</style></head><body>
+.riddle-form{display:flex;flex-wrap:wrap;gap:.4rem}.riddle-form input{flex:1;min-width:100px;padding:.6rem;border:1px solid var(--lavender);border-radius:8px;font:inherit}.riddle-form input.correct{background:#e5f3e9}.riddle-form input.wrong{background:#f8e9eb}@media print{.riddle-form{display:none!important}}</style></head><body>
 <a class="skip" href="#inhoud">Ga naar inhoud</a>
 <header class="site-header"><nav class="nav" aria-label="Hoofdnavigatie">
 <a class="site-label" href="../../index.html"><img src="https://touwtaal.github.io/assets/logo.jpg" alt="TouwTaal" style="height:45px;max-width:155px;object-fit:contain"><span>NT2-oefeningen</span></a>
@@ -73,14 +73,14 @@
 <button id="restart" type="button" class="action secondary">Opnieuw zoeken</button>
 <button id="new-grid" type="button" class="action secondary">Nieuwe puzzel</button>
 <button id="print" type="button" class="action">Print werkblad</button></div>
-<h3 class="quiz-heading" hidden>Wat past?</h3>
+<h3 class="quiz-heading">Woordraadsels</h3><p class="riddle-instruction">Welk woord uit de woordzoeker past bij het raadsel? Schrijf het op.</p>
 
 <div id="quiz" class="quiz"></div>
 </section></div></main>
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"groep1":{"title":"Bellen","emoji":"🔎","words":["TELEFOON","NUMMER","BELLEN","OPNEMEN","OPHANGEN","TERUGBELLEN","VERBINDING","BEREIKBAAR","GESPREK","HERHALEN"],"questions":[],"secret":"TAALVAARDIGHEID"},"groep2":{"title":"Berichten","emoji":"💬","words":["BERICHT","NAAM","DATUM","TIJD","ADRES","AFSPRAAK","NOTEREN","DOORGEVEN","VOICEMAIL","REDEN"],"questions":[],"secret":"TAALVAARDIGHEID"},"groep3":{"title":"Zakelijk bellen","emoji":"📝","words":["RECEPTIE","MEDEWERKER","KLANT","WACHTEN","DOORVERBINDEN","VERZETTEN","ANNULEREN","BEVESTIGEN","SPREKEN","BEDANKEN"],"questions":[],"secret":"SAMENLEREN"}};
+const themes={"groep1":{"title":"Bellen","emoji":"🔎","words":["TELEFOON","NUMMER","BELLEN","OPNEMEN","OPHANGEN","TERUGBELLEN","VERBINDING","BEREIKBAAR","GESPREK","HERHALEN"],"questions":[{"q":"Wat doe je als je de telefoon hoort en wilt spreken?","answer":"opnemen","why":"Het zoekwoord is opnemen."},{"q":"Wat doe je om een telefoongesprek te beëindigen?","answer":"ophangen","why":"Het zoekwoord is ophangen."},{"q":"Later opnieuw bellen naar iemand die jou eerder belde.","answer":"terugbellen","why":"Het zoekwoord is terugbellen."},{"q":"Als deze slecht is, hoor je elkaar niet goed aan de telefoon.","answer":"verbinding","why":"Het zoekwoord is verbinding."},{"q":"Nog een keer hetzelfde zeggen.","answer":"herhalen","why":"Het zoekwoord is herhalen."}],"secret":"TAALVAARDIGHEID"},"groep2":{"title":"Berichten","emoji":"💬","words":["BERICHT","NAAM","DATUM","TIJD","ADRES","AFSPRAAK","NOTEREN","DOORGEVEN","VOICEMAIL","REDEN"],"questions":[{"q":"Hier kun je een gesproken bericht achterlaten als niemand opneemt.","answer":"voicemail","why":"Het zoekwoord is voicemail."},{"q":"Informatie kort opschrijven.","answer":"noteren","why":"Het zoekwoord is noteren."},{"q":"De dag, maand en eventueel het jaar van een afspraak.","answer":"datum","why":"Het zoekwoord is datum."},{"q":"De straat, het huisnummer en de woonplaats.","answer":"adres","why":"Het zoekwoord is adres."},{"q":"Een bericht aan een andere persoon vertellen.","answer":"doorgeven","why":"Het zoekwoord is doorgeven."}],"secret":"TAALVAARDIGHEID"},"groep3":{"title":"Zakelijk bellen","emoji":"📝","words":["RECEPTIE","MEDEWERKER","KLANT","WACHTEN","DOORVERBINDEN","VERZETTEN","ANNULEREN","BEVESTIGEN","SPREKEN","BEDANKEN"],"questions":[{"q":"Een beller met een andere medewerker laten spreken.","answer":"doorverbinden","why":"Het zoekwoord is doorverbinden."},{"q":"Een afspraak helemaal laten vervallen.","answer":"annuleren","why":"Het zoekwoord is annuleren."},{"q":"Een afspraak naar een andere dag of tijd verplaatsen.","answer":"verzetten","why":"Het zoekwoord is verzetten."},{"q":"Laten weten dat een afspraak definitief doorgaat.","answer":"bevestigen","why":"Het zoekwoord is bevestigen."},{"q":"Een persoon die een product of dienst koopt.","answer":"klant","why":"Het zoekwoord is klant."}],"secret":"SAMENLEREN"}};
 const layouts={"groep1":{"cols":16,"rows":6,"bins":[["TERUGBELLEN"],["VERBINDING","NUMMER"],["BEREIKBAAR","BELLEN"],["TELEFOON","OPHANGEN"],["HERHALEN","OPNEMEN"],["GESPREK"]]},"groep2":{"cols":13,"rows":6,"bins":[["DOORGEVEN","NAAM"],["VOICEMAIL","TIJD"],["AFSPRAAK","DATUM"],["BERICHT","ADRES"],["NOTEREN","REDEN"],[]]},"groep3":{"cols":16,"rows":6,"bins":[["DOORVERBINDEN"],["MEDEWERKER","KLANT"],["BEVESTIGEN"],["VERZETTEN","WACHTEN"],["ANNULEREN","SPREKEN"],["RECEPTIE","BEDANKEN"]]}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
@@ -144,30 +144,21 @@ function tap(i){
 }
 function sayDutch(text,slow){if(!String(text||"").trim())return;if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){status("Audio is niet beschikbaar op dit apparaat.");return}const synth=window.speechSynthesis;synth.cancel();const utterance=new window.SpeechSynthesisUtterance(String(text).replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3\u{1F3FB}-\u{1F3FF}]/gu," ").replace(/\\/g,"").replace(/["“”„«»]/g,"").replace(/_{2,}/g," ").replace(/\s+/g," ").trim());utterance.lang="nl-NL";utterance.rate=slow?.75:.95;const voices=synth.getVoices();utterance.voice=voices.find(v=>v.lang.toLowerCase()==="nl-nl")||voices.find(v=>v.lang.toLowerCase().startsWith("nl"))||null;synth.speak(utterance)}
 function quizAudio(text,label){const b=document.createElement("button");b.type="button";b.className="sound-button";b.textContent="🔊 Luister";b.setAttribute("aria-label",label);b.addEventListener("click",()=>sayDutch(text,false));return b}
+function normalized(s){return String(s).normalize("NFC").toLowerCase().trim().replace(/^[“"‘']|[”"’'.!?]+$/g,"").trim().replace(/^(de|het|een)\s+/,"").replace(/\s+/g," ")}
 function drawQuiz(){
  answered=new Set();const root=$("quiz");root.replaceChildren();
  themes[theme].questions.forEach((q,i)=>{
   const card=document.createElement("div");card.className="question";
   const heading=document.createElement("strong");heading.textContent=(i+1)+". "+q.q;
-  card.append(heading,quizAudio(q.q,"Luister naar vraag "+(i+1)));
-  const options=document.createElement("div");options.className="choices";
-  const printChoices=document.createElement("div");printChoices.className="print-options";
+  const id="riddle-"+i;heading.id=id;
+  card.append(heading,quizAudio(q.q,"Luister naar raadsel "+(i+1)));
+  const form=document.createElement("form");form.className="riddle-form";
+  const input=document.createElement("input");input.type="text";input.placeholder="Welk woord?";input.autocomplete="off";input.setAttribute("aria-labelledby",id);
+  const check=document.createElement("button");check.type="submit";check.className="action";check.textContent="Controleer";
   const result=document.createElement("p");result.className="result";result.setAttribute("aria-live","polite");
-  const optionButtons=[];
-  q.options.forEach((value,n)=>{
-   const row=document.createElement("div");row.className="quiz-answer-row";
-   const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=String.fromCharCode(65+n)+". "+value;
-   optionButtons.push(button);
-   button.addEventListener("click",()=>{
-    if(answered.has(i))return;answered.add(i);
-    optionButtons.forEach((other,k)=>{other.disabled=true;other.classList.toggle("correct",k===q.good);other.classList.toggle("wrong",k===n&&k!==q.good)});
-    result.textContent=n===q.good?"Goed! "+q.why:"Nog niet. Goed is: "+q.options[q.good]+". "+q.why;
-    result.append(quizAudio(q.options[q.good],"Luister naar het goede antwoord"));
-   });
-   row.append(button,quizAudio(value,"Luister naar antwoord "+(n+1)));options.append(row);
-   const span=document.createElement("span");span.textContent="◯ "+String.fromCharCode(65+n)+". "+value;printChoices.append(span);
-  });
-  card.append(options,printChoices,result);root.append(card);
+  const line=document.createElement("div");line.className="print-options";line.textContent="Antwoord: ________________________";
+  form.addEventListener("submit",e=>{e.preventDefault();if(answered.has(i))return;if(!input.value.trim()){result.textContent="Vul eerst een woord in.";return}const ok=normalized(input.value)===q.answer;answered.add(i);input.disabled=true;check.disabled=true;input.classList.add(ok?"correct":"wrong");result.textContent=(ok?"Goed! ":"Het antwoord is "+q.answer+". ")+q.why;result.append(quizAudio(q.answer,"Luister naar het antwoord"));});
+  form.append(input,check);card.append(form,line,result);root.append(card);
  });
 }
 function draw(){
