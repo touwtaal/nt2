@@ -46,7 +46,7 @@
  .print-options span{display:block!important;margin-bottom:.5mm!important}
 }
 .quiz-answer-row{display:flex;align-items:stretch;gap:.4rem}.quiz-answer-row .answer{flex:1;min-width:0;overflow-wrap:anywhere}.sound-button{flex:none;padding:.45rem .6rem;background:var(--art);color:var(--deep);border:1px solid var(--lavender);border-radius:8px;font:700 .84rem "DM Sans",Arial,sans-serif;cursor:pointer}.sound-button:hover{border-color:var(--purple)}.sound-button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.question>.sound-button{margin:0 0 .55rem}.result .sound-button{margin:.35rem 0 0}@media print{.sound-button{display:none!important}}
-</style></head><body>
+.riddle-form{display:flex;flex-wrap:wrap;gap:.4rem}.riddle-form input{flex:1;min-width:100px;padding:.6rem;border:1px solid var(--lavender);border-radius:8px;font:inherit}.riddle-form input.correct{background:#e5f3e9}.riddle-form input.wrong{background:#f8e9eb}@media print{.riddle-form{display:none!important}}</style></head><body>
 <a class="skip" href="#inhoud">Ga naar inhoud</a>
 <header class="site-header"><nav class="nav" aria-label="Hoofdnavigatie">
 <a class="site-label" href="../../index.html"><img src="https://touwtaal.github.io/assets/logo.jpg" alt="TouwTaal" style="height:45px;max-width:155px;object-fit:contain"><span>NT2-oefeningen</span></a>
@@ -73,14 +73,14 @@
 <button id="restart" type="button" class="action secondary">Opnieuw zoeken</button>
 <button id="new-grid" type="button" class="action secondary">Nieuwe puzzel</button>
 <button id="print" type="button" class="action">Print werkblad</button></div>
-<h3 class="quiz-heading" hidden>Wat past?</h3>
+<h3 class="quiz-heading">Woordraadsels</h3><p class="riddle-instruction">Welk woord uit de woordzoeker past bij het raadsel? Schrijf het op.</p>
 
 <div id="quiz" class="quiz"></div>
 </section></div></main>
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"groep1":{"title":"Reserveren","emoji":"🔎","words":["KAMER","RECEPTIE","BOEKING","PASPOORT","SLEUTEL","ONTBIJT","NACHT","PRIJS","BETALING","BAGAGE"],"questions":[],"secret":"WOORDENSCHAT"},"groep2":{"title":"De weg","emoji":"💬","words":["LIFT","TRAP","GANG","VERDIEPING","INGANG","UITGANG","LINKS","RECHTS","RECHTDOOR","PLATTEGROND"],"questions":[],"secret":"TAALPLEZIER"},"groep3":{"title":"Klachten","emoji":"📝","words":["LAWAAI","KOUD","WARM","DOUCHE","HANDDOEK","BED","KLACHT","OPLOSSING","SCHOON","BEOORDELING"],"questions":[],"secret":"TAALVAARDIGHEID"}};
+const themes={"groep1":{"title":"Reserveren","emoji":"🔎","words":["KAMER","RECEPTIE","BOEKING","PASPOORT","SLEUTEL","ONTBIJT","NACHT","PRIJS","BETALING","BAGAGE"],"questions":[{"q":"Hier meld je je als je bij het hotel aankomt.","answer":"receptie","why":"Het zoekwoord is receptie."},{"q":"Dit officiële document gebruik je om je identiteit te bewijzen.","answer":"paspoort","why":"Het zoekwoord is paspoort."},{"q":"Zo noem je alle tassen en koffers die je meeneemt.","answer":"bagage","why":"Het zoekwoord is bagage."},{"q":"Dit is de eerste maaltijd van de dag.","answer":"ontbijt","why":"Het zoekwoord is ontbijt."},{"q":"Hiermee open je de deur van je kamer.","answer":"sleutel","why":"Het zoekwoord is sleutel."}],"secret":"WOORDENSCHAT"},"groep2":{"title":"De weg","emoji":"💬","words":["LIFT","TRAP","GANG","VERDIEPING","INGANG","UITGANG","LINKS","RECHTS","RECHTDOOR","PLATTEGROND"],"questions":[{"q":"Hiermee ga je zonder trap naar boven.","answer":"lift","why":"Het zoekwoord is lift."},{"q":"De tweede etage is de tweede ...","answer":"verdieping","why":"Het zoekwoord is verdieping."},{"q":"Door deze lange ruimte loop je naar de kamers.","answer":"gang","why":"Het zoekwoord is gang."},{"q":"Op deze tekening zie je waar alle kamers zijn.","answer":"plattegrond","why":"Het zoekwoord is plattegrond."},{"q":"Je hoeft niet af te slaan. Ga ...","answer":"rechtdoor","why":"Het zoekwoord is rechtdoor."}],"secret":"TAALPLEZIER"},"groep3":{"title":"Klachten","emoji":"📝","words":["LAWAAI","KOUD","WARM","DOUCHE","HANDDOEK","BED","KLACHT","OPLOSSING","SCHOON","BEOORDELING"],"questions":[{"q":"Je hoort zoveel geluid dat je niet kunt slapen. Wat hoor je?","answer":"lawaai","why":"Het zoekwoord is lawaai."},{"q":"Hiermee droog je jezelf af.","answer":"handdoek","why":"Het zoekwoord is handdoek."},{"q":"Hieronder was je jezelf met water.","answer":"douche","why":"Het zoekwoord is douche."},{"q":"Je meldt dat je ontevreden bent over de kamer. Wat dien je in?","answer":"klacht","why":"Het zoekwoord is klacht."},{"q":"Na je verblijf schrijf je online wat je van het hotel vond. Wat schrijf je?","answer":"beoordeling","why":"Het zoekwoord is beoordeling."}],"secret":"TAALVAARDIGHEID"}};
 const layouts={"groep1":{"cols":13,"rows":6,"bins":[["RECEPTIE","KAMER"],["PASPOORT","NACHT"],["BETALING","PRIJS"],["BOEKING","BAGAGE"],["SLEUTEL"],["ONTBIJT"]]},"groep2":{"cols":11,"rows":7,"bins":[["PLATTEGROND"],["VERDIEPING"],["RECHTDOOR"],["UITGANG","LIFT"],["INGANG","LINKS"],["RECHTS","TRAP"],["GANG"]]},"groep3":{"cols":13,"rows":6,"bins":[["BEOORDELING"],["OPLOSSING","KOUD"],["HANDDOEK","WARM"],["LAWAAI","DOUCHE"],["KLACHT","SCHOON"],["BED"]]}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
@@ -144,30 +144,21 @@ function tap(i){
 }
 function sayDutch(text,slow){if(!String(text||"").trim())return;if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){status("Audio is niet beschikbaar op dit apparaat.");return}const synth=window.speechSynthesis;synth.cancel();const utterance=new window.SpeechSynthesisUtterance(String(text).replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3\u{1F3FB}-\u{1F3FF}]/gu," ").replace(/\\/g,"").replace(/["“”„«»]/g,"").replace(/_{2,}/g," ").replace(/\s+/g," ").trim());utterance.lang="nl-NL";utterance.rate=slow?.75:.95;const voices=synth.getVoices();utterance.voice=voices.find(v=>v.lang.toLowerCase()==="nl-nl")||voices.find(v=>v.lang.toLowerCase().startsWith("nl"))||null;synth.speak(utterance)}
 function quizAudio(text,label){const b=document.createElement("button");b.type="button";b.className="sound-button";b.textContent="🔊 Luister";b.setAttribute("aria-label",label);b.addEventListener("click",()=>sayDutch(text,false));return b}
+function normalized(s){return String(s).normalize("NFC").toLowerCase().trim().replace(/^[“"‘']|[”"’'.!?]+$/g,"").trim().replace(/^(de|het|een)\s+/,"").replace(/\s+/g," ")}
 function drawQuiz(){
  answered=new Set();const root=$("quiz");root.replaceChildren();
  themes[theme].questions.forEach((q,i)=>{
   const card=document.createElement("div");card.className="question";
   const heading=document.createElement("strong");heading.textContent=(i+1)+". "+q.q;
-  card.append(heading,quizAudio(q.q,"Luister naar vraag "+(i+1)));
-  const options=document.createElement("div");options.className="choices";
-  const printChoices=document.createElement("div");printChoices.className="print-options";
+  const id="riddle-"+i;heading.id=id;
+  card.append(heading,quizAudio(q.q,"Luister naar raadsel "+(i+1)));
+  const form=document.createElement("form");form.className="riddle-form";
+  const input=document.createElement("input");input.type="text";input.placeholder="Welk woord?";input.autocomplete="off";input.setAttribute("aria-labelledby",id);
+  const check=document.createElement("button");check.type="submit";check.className="action";check.textContent="Controleer";
   const result=document.createElement("p");result.className="result";result.setAttribute("aria-live","polite");
-  const optionButtons=[];
-  q.options.forEach((value,n)=>{
-   const row=document.createElement("div");row.className="quiz-answer-row";
-   const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=String.fromCharCode(65+n)+". "+value;
-   optionButtons.push(button);
-   button.addEventListener("click",()=>{
-    if(answered.has(i))return;answered.add(i);
-    optionButtons.forEach((other,k)=>{other.disabled=true;other.classList.toggle("correct",k===q.good);other.classList.toggle("wrong",k===n&&k!==q.good)});
-    result.textContent=n===q.good?"Goed! "+q.why:"Nog niet. Goed is: "+q.options[q.good]+". "+q.why;
-    result.append(quizAudio(q.options[q.good],"Luister naar het goede antwoord"));
-   });
-   row.append(button,quizAudio(value,"Luister naar antwoord "+(n+1)));options.append(row);
-   const span=document.createElement("span");span.textContent="◯ "+String.fromCharCode(65+n)+". "+value;printChoices.append(span);
-  });
-  card.append(options,printChoices,result);root.append(card);
+  const line=document.createElement("div");line.className="print-options";line.textContent="Antwoord: ________________________";
+  form.addEventListener("submit",e=>{e.preventDefault();if(answered.has(i))return;if(!input.value.trim()){result.textContent="Vul eerst een woord in.";return}const ok=normalized(input.value)===q.answer;answered.add(i);input.disabled=true;check.disabled=true;input.classList.add(ok?"correct":"wrong");result.textContent=(ok?"Goed! ":"Het antwoord is "+q.answer+". ")+q.why;result.append(quizAudio(q.answer,"Luister naar het antwoord"));});
+  form.append(input,check);card.append(form,line,result);root.append(card);
  });
 }
 function draw(){
