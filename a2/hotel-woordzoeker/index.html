@@ -61,7 +61,7 @@
 <section class="panel" aria-labelledby="title">
 <h2 class="print-title">TouwTaal · A2 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
-<h2 id="title">Begroeten</h2>
+<h2 id="title">Woordzoeker</h2>
 <p class="hint">Zoek woorden. Kies de eerste en laatste letter. Zoek van links naar rechts of van rechts naar links.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
@@ -201,7 +201,7 @@ Object.entries(themes).forEach(([key,value])=>{
 });
 $("restart").addEventListener("click",()=>draw());
 $("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
-$("print").addEventListener("click",()=>{window.print();
+$("print").addEventListener("click",()=>{window.print()});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
 if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
