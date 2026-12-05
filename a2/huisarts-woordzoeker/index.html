@@ -72,7 +72,7 @@
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
 <button id="restart" type="button" class="action secondary">Opnieuw zoeken</button>
-<button id="new-grid" type="button" class="action secondary">Nieuwe puzzel</button>
+
 <button id="print" type="button" class="action">Print werkblad</button></div>
 <h3 class="quiz-heading">Woordraadsels</h3>
 <p class="riddle-instruction">Welk woord uit de woordzoeker past bij het raadsel? Schrijf het op.</p>
@@ -85,11 +85,8 @@ const themes={"lichaam":{"title":"Lichaamsdelen","emoji":"🦵","words":["ARM","
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="lichaam",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function build(t,seed){let x=seed>>>0;function rand(){x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}const {cols:C,rows:R}=t;const dirs=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];const choices=t.words.map(w=>{const list=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const [dr,dc] of dirs){const er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(er<0||er>=R||ec<0||ec>=C)continue;list.push(Array.from({length:w.length},(_,i)=>(r+i*dr)*C+c+i*dc))}return list});const ids=t.words.map((_,i)=>i).sort((a,b)=>t.words[b].length-t.words[a].length);
-for(let trial=0;trial<2000;trial++){const board=Array(C*R).fill(""),positions=[];let nodes=0;function rec(n){if(n===ids.length)return true;if(++nodes>350)return false;const id=ids[n],w=t.words[id],valid=choices[id].filter(p=>p.every(i=>!board[i]));if(!valid.length)return false;for(let k=0;k<Math.min(12,valid.length);k++){const j=k+Math.floor(rand()*(valid.length-k));[valid[k],valid[j]]=[valid[j],valid[k]];const p=valid[k];p.forEach((v,i)=>board[v]=w[i]);positions[id]=p;if(rec(n+1))return true;p.forEach(v=>board[v]="");if(nodes>350)break}return false}if(!rec(0))continue;let s=0;const secretCells=[];for(let i=0;i<board.length;i++)if(!board[i]){secretCells.push(i);board[i]=t.secret[s++]}if(s!==t.secret.length)throw Error("secret");if(!choices.every((ps,id)=>ps.filter(p=>p.every((v,i)=>board[v]===t.words[id][i])).length===1))continue;return{board,positions:Object.fromEntries(t.words.map((w,i)=>[w,positions[i]])),secretCells,cols:C,rows:R}}throw Error("no layout")}
-function makeGrid(key,version){return build(themes[key],version*123393);}
+const fixedPuzzles={"lichaam":{"board":["E","L","L","E","B","O","O","G","A","E","K","T","E","O","V","R","R","N","L","I","G","I","E","C","M","K","H","U","U","G","H","K","A","E","R","U","N","B","N","N","A","L","M","I","I","S","I","I","D","E","V","E","L","D","K","E"],"positions":{"ARM":[8,16,24],"BUIK":[37,28,19,10],"KNIE":[31,39,47,55],"RUG":[34,27,20],"HUID":[26,35,44,53],"KIN":[54,46,38],"ELLEBOOG":[0,1,2,3,4,5,6,7],"ENKEL":[9,17,25,33,41],"VINGER":[50,43,36,29,22,15],"VOET":[14,13,12,11]},"secretCells":[18,21,23,30,32,40,42,45,48,49,51,52],"cols":8,"rows":7},"klachten":{"board":["G","M","I","S","S","E","L","I","J","K","E","H","O","O","F","D","P","I","J","N","H","C","S","I","G","R","E","L","L","A","Z","V","O","E","L","E","N","O","N","J","D","N","E","B","B","A","R","K","E","T","H","K","L","A","C","H","T","U","E","L","I","D","Z","I","E","K","K","S","Z","U","K","O","O","R","T","S","O","R","G","B"],"positions":{"KOORTS":[70,71,72,73,74,75],"JEUK":[39,48,57,66],"BULT":[79,69,59,49],"ALLERGISCH":[29,28,27,26,25,24,23,22,21,20],"MISSELIJK":[1,2,3,4,5,6,7,8,9],"VOELEN":[31,32,33,34,35,36],"KLACHT":[51,52,53,54,55,56],"KRABBEN":[47,46,45,44,43,42,41],"ZIEK":[62,63,64,65],"HOOFDPIJN":[11,12,13,14,15,16,17,18,19]},"secretCells":[0,10,30,37,38,40,50,58,60,61,67,68,76,77,78],"cols":10,"rows":8},"hulp":{"board":["B","E","T","E","R","S","C","H","A","P","G","E","Z","E","I","T","C","A","E","R","O","K","E","E","H","T","O","P","A","E","N","N","J","I","C","I","D","E","M","I","T","P","E","C","E","R","Z","D","H","L","H","E","L","P","E","N","E","A","I","A","A","F","S","P","R","A","A","K","L","B","D","S","T","R","A","S","I","U","H","F"],"positions":{"APOTHEEK":[28,27,26,25,24,23,22,21],"HUISARTS":[78,77,76,75,74,73,72,71],"MEDICIJN":[38,37,36,35,34,33,32,31],"RECEPT":[45,44,43,42,41,40],"ZALF":[46,57,68,79],"BALIE":[69,59,49,39,29],"AFSPRAAK":[60,61,62,63,64,65,66,67],"HELPEN":[50,51,52,53,54,55],"REACTIE":[19,18,17,16,15,14,13],"BETERSCHAP":[0,1,2,3,4,5,6,7,8,9]},"secretCells":[10,11,12,20,30,47,48,56,58,70],"cols":10,"rows":8}};
+function makeGrid(key){return fixedPuzzles[key];}
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
  const rd=br-ar,cd=bc-ac,len=Math.max(Math.abs(rd),Math.abs(cd))+1;
@@ -175,11 +172,10 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
 $("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-huisarts-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
