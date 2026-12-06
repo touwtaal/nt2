@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A2 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Woordzoeker</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Zoek horizontaal, verticaal en schuin, in beide richtingen.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -80,14 +80,42 @@
 (function(){
 "use strict";
 const themes={"groep1":{"title":"Bellen","emoji":"🔎","words":["TELEFOON","NUMMER","BELLEN","OPNEMEN","OPHANGEN","TERUGBELLEN","VERBINDING","BEREIKBAAR","GESPREK","HERHALEN"],"questions":[{"q":"Wat doe je als je de telefoon hoort en wilt spreken?","answer":"opnemen","why":"Het zoekwoord is opnemen."},{"q":"Wat doe je om een telefoongesprek te beëindigen?","answer":"ophangen","why":"Het zoekwoord is ophangen."},{"q":"Later opnieuw bellen naar iemand die jou eerder belde.","answer":"terugbellen","why":"Het zoekwoord is terugbellen."},{"q":"Als deze slecht is, hoor je elkaar niet goed aan de telefoon.","answer":"verbinding","why":"Het zoekwoord is verbinding."},{"q":"Nog een keer hetzelfde zeggen.","answer":"herhalen","why":"Het zoekwoord is herhalen."}],"secret":"BEREIKBAARHEID"},"groep2":{"title":"Berichten","emoji":"💬","words":["BERICHT","NAAM","DATUM","TIJD","ADRES","AFSPRAAK","NOTEREN","DOORGEVEN","VOICEMAIL","REDEN"],"questions":[{"q":"Hier kun je een gesproken bericht achterlaten als niemand opneemt.","answer":"voicemail","why":"Het zoekwoord is voicemail."},{"q":"Informatie kort opschrijven.","answer":"noteren","why":"Het zoekwoord is noteren."},{"q":"De dag, maand en eventueel het jaar van een afspraak.","answer":"datum","why":"Het zoekwoord is datum."},{"q":"De straat, het huisnummer en de woonplaats.","answer":"adres","why":"Het zoekwoord is adres."},{"q":"Een bericht aan een andere persoon vertellen.","answer":"doorgeven","why":"Het zoekwoord is doorgeven."}],"secret":"TERUGBELVERZOEK"},"groep3":{"title":"Zakelijk bellen","emoji":"📝","words":["RECEPTIE","MEDEWERKER","KLANT","WACHTEN","DOORVERBINDEN","VERZETTEN","ANNULEREN","BEVESTIGEN","SPREKEN","BEDANKEN"],"questions":[{"q":"Een beller met een andere medewerker laten spreken.","answer":"doorverbinden","why":"Het zoekwoord is doorverbinden."},{"q":"Een afspraak helemaal laten vervallen.","answer":"annuleren","why":"Het zoekwoord is annuleren."},{"q":"Een afspraak naar een andere dag of tijd verplaatsen.","answer":"verzetten","why":"Het zoekwoord is verzetten."},{"q":"Laten weten dat een afspraak definitief doorgaat.","answer":"bevestigen","why":"Het zoekwoord is bevestigen."},{"q":"Een persoon die een product of dienst koopt.","answer":"klant","why":"Het zoekwoord is klant."}],"secret":"TELEFONISCHEKLANTENSERVICE"}};
-const fixedLayouts={"groep2":{"board":["T","E","N","E","V","E","G","R","O","O","D","V","O","I","C","E","M","A","I","L","R","S","R","E","D","E","N","U","D","G","B","E","M","B","E","R","I","C","H","T","A","R","E","A","L","V","D","J","I","T","E","D","T","R","A","A","F","S","P","R","A","A","K","Z","U","N","O","E","N","O","T","E","R","E","N","K","M"],"positions":{"DOORGEVEN":[10,9,8,7,6,5,4,3,2],"VOICEMAIL":[11,12,13,14,15,16,17,18,19],"AFSPRAAK":[55,56,57,58,59,60,61,62],"BERICHT":[33,34,35,36,37,38,39],"NOTEREN":[68,69,70,71,72,73,74],"DATUM":[28,40,52,64,76],"ADRES":[61,51,41,31,21],"REDEN":[22,23,24,25,26],"NAAM":[65,54,43,32],"TIJD":[49,48,47,46]},"secretCells":[0,1,20,27,29,30,42,44,45,50,53,63,66,67,75],"cols":11,"rows":7},"groep3":{"board":["R","T","E","L","E","K","F","W","A","C","H","T","E","N","E","O","N","I","L","S","N","E","K","E","R","P","S","C","C","H","E","A","N","E","G","I","T","S","E","V","E","B","E","K","N","L","R","E","K","R","E","W","E","D","E","M","P","T","A","N","T","N","E","T","T","E","Z","R","E","V","T","B","E","D","A","N","K","E","N","E","N","S","E","R","I","V","I","C","N","E","R","E","L","U","N","N","A","E","E","D","O","O","R","V","E","R","B","I","N","D","E","N"],"positions":{"DOORVERBINDEN":[99,100,101,102,103,104,105,106,107,108,109,110,111],"MEDEWERKER":[55,54,53,52,51,50,49,48,47,46],"BEVESTIGEN":[41,40,39,38,37,36,35,34,33,32],"VERZETTEN":[69,68,67,66,65,64,63,62,61],"ANNULEREN":[96,95,94,93,92,91,90,89,88],"RECEPTIE":[0,14,28,42,56,70,84,98],"BEDANKEN":[71,72,73,74,75,76,77,78],"WACHTEN":[7,8,9,10,11,12,13],"SPREKEN":[26,25,24,23,22,21,20],"KLANT":[5,18,31,44,57]},"secretCells":[1,2,3,4,6,15,16,17,19,27,29,30,43,45,58,59,60,79,80,81,82,83,85,86,87,97],"cols":14,"rows":8},"groep1":{"board":["B","R","A","A","B","K","I","E","R","E","B","N","K","G","N","I","D","N","I","B","R","E","V","E","U","E","R","H","E","R","H","A","L","E","N","E","I","M","R","T","E","R","U","G","B","E","L","L","E","N","M","P","K","O","P","N","E","M","E","N","B","L","A","E","S","A","R","T","E","L","E","F","O","O","N","E","R","E","H","E","I","D","O","P","H","A","N","G","E","N","G"],"positions":{"TERUGBELLEN":[39,40,41,42,43,44,45,46,47,48,49],"VERBINDING":[22,21,20,19,18,17,16,15,14,13],"BEREIKBAAR":[10,9,8,7,6,5,4,3,2,1],"TELEFOON":[67,68,69,70,71,72,73,74],"OPHANGEN":[82,83,84,85,86,87,88,89],"HERHALEN":[27,28,29,30,31,32,33,34],"OPNEMEN":[53,54,55,56,57,58,59],"GESPREK":[90,77,64,51,38,25,12],"NUMMER":[11,24,37,50,63,76],"BELLEN":[19,33,47,61,75,89]},"secretCells":[0,23,26,35,36,52,60,62,65,66,78,79,80,81],"cols":13,"rows":7}};
-const layouts={"groep1":{"cols":16,"rows":6,"bins":[["TERUGBELLEN"],["VERBINDING","NUMMER"],["BEREIKBAAR","BELLEN"],["TELEFOON","OPHANGEN"],["HERHALEN","OPNEMEN"],["GESPREK"]]},"groep2":{"cols":13,"rows":6,"bins":[["DOORGEVEN","NAAM"],["VOICEMAIL","TIJD"],["AFSPRAAK","DATUM"],["BERICHT","ADRES"],["NOTEREN","REDEN"],[]]},"groep3":{"cols":16,"rows":6,"bins":[["DOORVERBINDEN"],["MEDEWERKER","KLANT"],["BEVESTIGEN"],["VERZETTEN","WACHTEN"],["ANNULEREN","SPREKEN"],["RECEPTIE","BEDANKEN"]]}};
+const validatedLayouts={"groep1":{"count":1,"data":"CwgdFjA1CD8KTAsSQkw3QFdOBgBNBw=="},"groep2":{"count":1,"data":"CQgQCjETFxMaFwcDIhsIPjY+Rz8sKA=="},"groep3":{"count":1,"data":"DQhGTR0mJ1tkEBkNMSlWTgwDY11cAQ=="}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="groep1",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key){return fixedLayouts[key];}
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
+  }
+ }
+ return [...ids];
+}
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
  const rd=br-ar,cd=bc-ac,len=Math.max(Math.abs(rd),Math.abs(cd))+1;
@@ -108,9 +136,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+".");
@@ -173,7 +202,7 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("print").addEventListener("click",()=>{window.print()});
+$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-telefoneren-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
 
