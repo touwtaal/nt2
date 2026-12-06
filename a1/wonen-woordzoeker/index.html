@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A1 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Begroeten</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Kijk ook omhoog, omlaag en schuin.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -81,39 +81,41 @@
 (function(){
 "use strict";
 const themes={"kamers":{"title":"Kamers in huis","emoji":"🏠","words":["KEUKEN","BADKAMER","SLAAPKAMER","WOONKAMER","WERKKAMER","KELDER","ZOLDER","TOILET","HAL","GARAGE"],"questions":[{"q":"🍳 Je maakt soep klaar voor het avondeten. In welke kamer ben je?","options":["In de keuken.","In de badkamer.","In de slaapkamer."],"good":0,"why":"In de keuken kun je koken."},{"q":"🚿 Noor wil douchen. Naar welke kamer gaat ze?","options":["Naar de woonkamer.","Naar de badkamer.","Naar de garage."],"good":1,"why":"In de badkamer kun je douchen."},{"q":"💻 Sam heeft thuis een aparte kamer om te werken. Welke kamer is dat?","options":["De hal.","De kelder.","De werkkamer."],"good":2,"why":"Een werkkamer is een kamer waar je werkt."},{"q":"📦 De dozen staan helemaal boven in huis, direct onder het dak. Waar staan ze?","options":["Op zolder.","In de kelder.","In de gang."],"good":0,"why":"De zolder ligt vaak boven in huis onder het dak."}],"secret":"SLAAPKAMERRAMEN"},"woningen":{"title":"Soorten woningen","emoji":"🏘️","words":["APPARTEMENT","FLAT","WONING","STUDIO","WOONBOOT","BENEDENWONING","BOVENWONING","STUDENTENHUIS","BALKON","TUIN"],"questions":[{"q":"🏢 Aya woont in één kamer waarin ze slaapt én kookt. Wat voor woning is dat?","options":["Een studio.","Een groot herenhuis.","Een boerderij."],"good":0,"why":"Een studio heeft meestal één hoofdruimte."},{"q":"🚤 Noor woont op een boot, op het water. Hoe heet haar woning?","options":["Een bovenwoning.","Een woonboot.","Een studentenhuis."],"good":1,"why":"Een woonboot is een woning op het water."},{"q":"🏡 Sam woont beneden in een huis dat in twee woningen is verdeeld. Hoe heet zijn woning?","options":["Een bovenwoning.","Een studio.","Een benedenwoning."],"good":2,"why":"Hij woont in de woning beneden."},{"q":"☀️ Noor heeft geen tuin. Ze wil wel buiten zitten aan haar appartement. Waar kan dat?","options":["Op een balkon.","In een kelder.","In een garage."],"good":0,"why":"Een balkon is buiten en hoort bij een woning."}],"secret":"HUISINRICHTING"},"meubels":{"title":"Dingen in huis","emoji":"🪑","words":["BED","KAST","STOEL","BUREAU","MEUBELS","MUUR","DEUR","TRAP","SLEUTEL","DAK"],"questions":[{"q":"🔑 Sam staat voor zijn huis. Wat gebruikt hij om de deur open te maken?","options":["Een sleutel.","Een stoel.","Een bureau."],"good":0,"why":"Een sleutel gebruik je om een deur open te maken."},{"q":"😴 Je bent moe en wilt gaan slapen. Waar ga je liggen?","options":["Op het bureau.","Op het bed.","Op een kast."],"good":1,"why":"Je slaapt in een bed."},{"q":"🏠 De slaapkamer is boven. Je staat beneden. Wat gebruik je om boven te komen?","options":["De deur.","De garage.","De trap."],"good":2,"why":"Met de trap ga je van beneden naar boven."},{"q":"🖼️ Je hangt een schilderij op. Waar komt het?","options":["Aan de muur.","Op een bed.","In een stoel."],"good":0,"why":"Een schilderij kan aan de muur hangen."}],"secret":"SLEUTELHANGER"}};
-const layouts={"kamers":{"cols":12,"rows":7,"bins":[["SLAAPKAMER"],["WOONKAMER","HAL"],["WERKKAMER"],["BADKAMER"],["KEUKEN","KELDER"],["ZOLDER","TOILET"],["GARAGE"]]},"woningen":{"cols":16,"rows":6,"bins":[["BENEDENWONING"],["STUDENTENHUIS"],["APPARTEMENT","FLAT"],["BOVENWONING","TUIN"],["WOONBOOT","WONING"],["STUDIO","BALKON"]]},"meubels":{"cols":12,"rows":5,"bins":[["MEUBELS","STOEL"],["SLEUTEL","KAST"],["BUREAU","MUUR"],["DEUR","TRAP","BED"],["DAK"]]}};
+const validatedLayouts={"kamers":{"count":99,"data":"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"},"woningen":{"count":99,"data":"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"},"meubels":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="kamers",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+". Maak ook de vragen.");
@@ -209,11 +212,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
 $("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a1-wonen-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
