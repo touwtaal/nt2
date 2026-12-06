@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A1 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Begroeten</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Kijk ook omhoog, omlaag en schuin.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -80,40 +80,42 @@
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"eten":{"title":"Gerechten","emoji":"🍽️","words":["SOEP","SALADE","KIP","RIJST","VLEES","ZALM","FRIET","TOETJE","SLAGROOM","MOSTERD"],"questions":[{"q":"🥗 Aya eet geen vlees of vis. Wat kan ze bestellen?","options":["Een vegetarische salade.","Kip met rijst.","Gebakken zalm."],"good":0,"why":"Een vegetarische salade bevat geen vlees of vis."},{"q":"🍨 Sam wil iets kouds en zoets na het eten. Wat kiest hij?","options":["Warme soep.","IJs met slagroom.","Een salade."],"good":1,"why":"IJs met slagroom is een koud en zoet toetje."},{"q":"🐟 Noor eet liever vis dan vlees. Wat kiest ze?","options":["Kip.","Rundergehakt.","Zalm."],"good":2,"why":"Zalm is vis."},{"q":"🥣 De soep smaakt naar water uit de zee. Wat kan de gast zeggen?","options":["De soep is te zout.","De soep is te zoet.","De soep is te koud."],"good":0,"why":"Water uit de zee is zout."}],"secret":"KIPGERECHTEN"},"menu":{"title":"In het restaurant","emoji":"📖","words":["RESTAURANT","SERVEERSTER","MENUKAART","VOORGERECHT","HOOFDGERECHT","NAGERECHT","DAGSCHOTEL","BESTEK","LEPEL","VORK"],"questions":[{"q":"📖 Je wilt weten wat je kunt bestellen. Wat vraag je?","options":["Mag ik de menukaart?","Mag ik de rekening?","Mag ik een jas passen?"],"good":0,"why":"Op de menukaart staan gerechten en drankjes."},{"q":"🍽️ Je eet eerst soep, dan zalm en daarna ijs. Wat is de zalm?","options":["Het voorgerecht.","Het hoofdgerecht.","Het nagerecht."],"good":1,"why":"Zalm is in dit menu het hoofdgerecht."},{"q":"🍨 Na het eten wil Noor nog iets zoets. Wat bestelt ze?","options":["Een voorgerecht.","Een dagschotel.","Een nagerecht."],"good":2,"why":"Een nagerecht eet je na de hoofdmaaltijd."},{"q":"🥄 Voor je eten krijg je een mes, vork en lepel. Hoe heet dat samen?","options":["Bestek.","Een menukaart.","Een rekening."],"good":0,"why":"Mes, vork en lepel zijn bestek."}],"secret":"RESTAURANTREKENING"},"smaak":{"title":"Smaak en eten","emoji":"🌶️","words":["HONGER","DORST","PROEVEN","SMAAK","PITTIG","ZOET","ZOUT","VIES","VEGETARISCH","FOOI"],"questions":[{"q":"🌶️ De kok heeft veel peper gebruikt. Hoe smaakt het gerecht?","options":["Pittig.","Zoet.","Zuur."],"good":0,"why":"Een gerecht met veel peper kan pittig zijn."},{"q":"🍽️ Sam heeft sinds vanochtend niets gegeten. Wat zegt hij?","options":["Ik heb dorst.","Ik heb honger.","Ik ben klaar."],"good":1,"why":"Als je wilt eten omdat je lang niet hebt gegeten, heb je honger."},{"q":"🥤 Noor heeft lang gefietst in de zon. Ze wil water drinken. Wat heeft ze?","options":["Honger.","Slaap.","Dorst."],"good":2,"why":"Als je wilt drinken, heb je dorst."},{"q":"🥕 Aya wil een gerecht zonder vlees of vis. Wat vraagt ze?","options":["Hebt u iets vegetarisch?","Hebt u extra kip?","Hebt u zalm?"],"good":0,"why":"Vegetarisch eten bevat geen vlees of vis."}],"secret":"SMAAKTEST"}};
-const layouts={"eten":{"cols":13,"rows":5,"bins":[["SLAGROOM","RIJST"],["MOSTERD","SALADE"],["TOETJE","VLEES"],["FRIET","SOEP","ZALM"],["KIP"]]},"menu":{"cols":15,"rows":7,"bins":[["HOOFDGERECHT"],["SERVEERSTER","VORK"],["VOORGERECHT"],["RESTAURANT","LEPEL"],["DAGSCHOTEL"],["MENUKAART","BESTEK"],["NAGERECHT"]]},"smaak":{"cols":13,"rows":5,"bins":[["VEGETARISCH"],["PROEVEN","HONGER"],["PITTIG","DORST"],["SMAAK","ZOET","ZOUT"],["VIES","FOOI"]]}};
+const themes={"eten":{"title":"Gerechten","emoji":"🍽️","words":["SOEP","SALADE","KIP","RIJST","VLEES","ZALM","FRIET","TOETJE","SLAGROOM","MOSTERD"],"questions":[{"q":"🥗 Aya eet geen vlees of vis. Wat kan ze bestellen?","options":["Een vegetarische salade.","Kip met rijst.","Gebakken zalm."],"good":0,"why":"Een vegetarische salade bevat geen vlees of vis."},{"q":"🍨 Sam wil iets kouds en zoets na het eten. Wat kiest hij?","options":["Warme soep.","IJs met slagroom.","Een salade."],"good":1,"why":"IJs met slagroom is een koud en zoet toetje."},{"q":"🐟 Noor eet liever vis dan vlees. Wat kiest ze?","options":["Kip.","Rundergehakt.","Zalm."],"good":2,"why":"Zalm is vis."},{"q":"🥣 De soep smaakt naar water uit de zee. Wat kan de gast zeggen?","options":["De soep is te zout.","De soep is te zoet.","De soep is te koud."],"good":0,"why":"Water uit de zee is zout."}],"secret":"KIPGERECHTEN"},"menu":{"title":"In het restaurant","emoji":"📖","words":["RESTAURANT","SERVEERSTER","MENUKAART","VOORGERECHT","HOOFDGERECHT","NAGERECHT","DAGSCHOTEL","BESTEK","LEPEL","VORK"],"questions":[{"q":"📖 Je wilt weten wat je kunt bestellen. Wat vraag je?","options":["Mag ik de menukaart?","Mag ik de rekening?","Mag ik een jas passen?"],"good":0,"why":"Op de menukaart staan gerechten en drankjes."},{"q":"🍽️ Je eet eerst soep, dan zalm en daarna ijs. Wat is de zalm?","options":["Het voorgerecht.","Het hoofdgerecht.","Het nagerecht."],"good":1,"why":"Zalm is in dit menu het hoofdgerecht."},{"q":"🍨 Na het eten wil Noor nog iets zoets. Wat bestelt ze?","options":["Een voorgerecht.","Een dagschotel.","Een nagerecht."],"good":2,"why":"Een nagerecht eet je na de hoofdmaaltijd."},{"q":"🥄 Voor je eten krijg je een mes, vork en lepel. Hoe heet dat samen?","options":["Bestek.","Een menukaart.","Een rekening."],"good":0,"why":"Mes, vork en lepel zijn bestek."}],"secret":"EENHEERLIJKEAVONDUITETEN"},"smaak":{"title":"Smaak en eten","emoji":"🌶️","words":["HONGER","DORST","PROEVEN","SMAAK","PITTIG","ZOET","ZOUT","VIES","VEGETARISCH","FOOI"],"questions":[{"q":"🌶️ De kok heeft veel peper gebruikt. Hoe smaakt het gerecht?","options":["Pittig.","Zoet.","Zuur."],"good":0,"why":"Een gerecht met veel peper kan pittig zijn."},{"q":"🍽️ Sam heeft sinds vanochtend niets gegeten. Wat zegt hij?","options":["Ik heb dorst.","Ik heb honger.","Ik ben klaar."],"good":1,"why":"Als je wilt eten omdat je lang niet hebt gegeten, heb je honger."},{"q":"🥤 Noor heeft lang gefietst in de zon. Ze wil water drinken. Wat heeft ze?","options":["Honger.","Slaap.","Dorst."],"good":2,"why":"Als je wilt drinken, heb je dorst."},{"q":"🥕 Aya wil een gerecht zonder vlees of vis. Wat vraagt ze?","options":["Hebt u iets vegetarisch?","Hebt u extra kip?","Hebt u zalm?"],"good":0,"why":"Vegetarisch eten bevat geen vlees of vis."}],"secret":"SMAAKTEST"}};
+const validatedLayouts={"eten":{"count":99,"data":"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"},"menu":{"count":99,"data":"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"},"smaak":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="eten",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+". Maak ook de vragen.");
@@ -209,11 +212,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
 $("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a1-restaurant-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
