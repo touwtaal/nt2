@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A2 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Woordzoeker</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Zoek van links naar rechts of van rechts naar links.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -80,40 +80,42 @@
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"groep1":{"title":"Sport","emoji":"🔎","words":["TRAINING","WEDSTRIJD","TEAM","TRAINER","SPELER","ZWEMMEN","TENNIS","VOETBAL","HARDLOPEN","FIETSEN"],"questions":[{"q":"Twee teams spelen tegen elkaar om te winnen.","answer":"wedstrijd","why":"Het zoekwoord is wedstrijd."},{"q":"Deze persoon leert sporters beter te spelen.","answer":"trainer","why":"Het zoekwoord is trainer."},{"q":"Een groep spelers die samen speelt.","answer":"team","why":"Het zoekwoord is team."},{"q":"Deze sport doe je in het water.","answer":"zwemmen","why":"Het zoekwoord is zwemmen."},{"q":"Bij deze sport ren je langere afstanden.","answer":"hardlopen","why":"Het zoekwoord is hardlopen."}],"secret":"SAMENLEREN"},"groep2":{"title":"Gezondheid","emoji":"💬","words":["CONDITIE","SPIEREN","BEWEGEN","FIT","GEZOND","MOE","RUST","ENERGIE","WATER","BLESSURE"],"questions":[{"q":"Als je lang kunt sporten zonder moe te worden, heb je een goede ...","answer":"conditie","why":"Het zoekwoord is conditie."},{"q":"Deze delen van je lichaam gebruik je om kracht te zetten.","answer":"spieren","why":"Het zoekwoord is spieren."},{"q":"Je raakt tijdens het sporten gewond. Wat heb je?","answer":"blessure","why":"Het zoekwoord is blessure."},{"q":"Na zware training moet je lichaam herstellen. Neem voldoende ...","answer":"rust","why":"Het zoekwoord is rust."},{"q":"Dit heb je nodig om actief te kunnen zijn.","answer":"energie","why":"Het zoekwoord is energie."}],"secret":"SAMENLEREN"},"groep3":{"title":"Plannen","emoji":"📝","words":["MORGEN","WEEKEND","TOEKOMST","BELOFTE","VERWACHTING","AFSPRAAK","BEGINNEN","STOPPEN","MEEDOEN","PROBEREN"],"questions":[{"q":"Je zegt dat je iets zeker zult doen. Wat doe je?","answer":"belofte","why":"Het zoekwoord is belofte."},{"q":"De tijd die nog moet komen.","answer":"toekomst","why":"Het zoekwoord is toekomst."},{"q":"Je spreekt met iemand af wanneer jullie elkaar zien. Wat maken jullie?","answer":"afspraak","why":"Het zoekwoord is afspraak."},{"q":"Je wilt ook deelnemen aan de activiteit. Je wilt ...","answer":"meedoen","why":"Het zoekwoord is meedoen."},{"q":"De dag na vandaag.","answer":"morgen","why":"Het zoekwoord is morgen."}],"secret":"OEFENING"}};
-const layouts={"groep1":{"cols":16,"rows":5,"bins":[["WEDSTRIJD","TRAINER"],["HARDLOPEN","ZWEMMEN"],["TRAINING","VOETBAL"],["FIETSEN","SPELER"],["TENNIS","TEAM"]]},"groep2":{"cols":17,"rows":4,"bins":[["CONDITIE","BLESSURE"],["SPIEREN","BEWEGEN","FIT"],["ENERGIE","GEZOND","RUST"],["WATER","MOE"]]},"groep3":{"cols":17,"rows":5,"bins":[["VERWACHTING","MORGEN"],["TOEKOMST","AFSPRAAK"],["BEGINNEN","PROBEREN"],["WEEKEND","BELOFTE"],["STOPPEN","MEEDOEN"]]}};
+const themes={"groep1":{"title":"Sport","emoji":"🔎","words":["TRAINING","WEDSTRIJD","TEAM","TRAINER","SPELER","ZWEMMEN","TENNIS","VOETBAL","HARDLOPEN","FIETSEN"],"questions":[{"q":"Twee teams spelen tegen elkaar om te winnen.","answer":"wedstrijd","why":"Het zoekwoord is wedstrijd."},{"q":"Deze persoon leert sporters beter te spelen.","answer":"trainer","why":"Het zoekwoord is trainer."},{"q":"Een groep spelers die samen speelt.","answer":"team","why":"Het zoekwoord is team."},{"q":"Deze sport doe je in het water.","answer":"zwemmen","why":"Het zoekwoord is zwemmen."},{"q":"Bij deze sport ren je langere afstanden.","answer":"hardlopen","why":"Het zoekwoord is hardlopen."}],"secret":"SPORTVERENIGING"},"groep2":{"title":"Gezondheid","emoji":"💬","words":["CONDITIE","SPIEREN","BEWEGEN","FIT","GEZOND","MOE","RUST","ENERGIE","WATER","BLESSURE"],"questions":[{"q":"Als je lang kunt sporten zonder moe te worden, heb je een goede ...","answer":"conditie","why":"Het zoekwoord is conditie."},{"q":"Deze delen van je lichaam gebruik je om kracht te zetten.","answer":"spieren","why":"Het zoekwoord is spieren."},{"q":"Je raakt tijdens het sporten gewond. Wat heb je?","answer":"blessure","why":"Het zoekwoord is blessure."},{"q":"Na zware training moet je lichaam herstellen. Neem voldoende ...","answer":"rust","why":"Het zoekwoord is rust."},{"q":"Dit heb je nodig om actief te kunnen zijn.","answer":"energie","why":"Het zoekwoord is energie."}],"secret":"LICHAAMSBEWEGING"},"groep3":{"title":"Plannen","emoji":"📝","words":["MORGEN","WEEKEND","TOEKOMST","BELOFTE","VERWACHTING","AFSPRAAK","BEGINNEN","STOPPEN","MEEDOEN","PROBEREN"],"questions":[{"q":"Je zegt dat je iets zeker zult doen. Wat doe je?","answer":"belofte","why":"Het zoekwoord is belofte."},{"q":"De tijd die nog moet komen.","answer":"toekomst","why":"Het zoekwoord is toekomst."},{"q":"Je spreekt met iemand af wanneer jullie elkaar zien. Wat maken jullie?","answer":"afspraak","why":"Het zoekwoord is afspraak."},{"q":"Je wilt ook deelnemen aan de activiteit. Je wilt ...","answer":"meedoen","why":"Het zoekwoord is meedoen."},{"q":"De dag na vandaag.","answer":"morgen","why":"Het zoekwoord is morgen."}],"secret":"PLANNENVOORDETOEKOMST"}};
+const validatedLayouts={"groep1":{"count":99,"data":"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"},"groep2":{"count":99,"data":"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"},"groep3":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="groep1",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+".");
@@ -200,11 +203,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
-$("print").addEventListener("click",()=>{window.print()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
+$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-sport-toekomst-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
