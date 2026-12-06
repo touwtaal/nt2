@@ -20,3 +20,10 @@ A1 heeft interactieve thema- en grammaticaoefeningen en woordzoekers. A2 wordt u
 - Schrijf natuurlijke kalenderzinnen met een onderwerp: `Vandaag is het woensdag`, `Morgen is het zondag`, `Gisteren was het vrijdag`.
 
 Deze standaard geldt ook bij de ontwikkeling van de nog niet uitgewerkte B1-, B2-, C1- en C2-oefeningen.
+
+## Woordzoekers A1–C2
+
+- Gebruik horizontale, verticale en diagonale woorden in beide richtingen. Laat woorden dezelfde vakjes gebruiken wanneer de letters overeenkomen; zoek actief naar kruisingen in plaats van losse rijen.
+- Controleer alle zoekwoorden, richting, kruisingen en grenzen. De unieke onbezette vakjes vormen in leesvolgorde exact één thematisch geheim woord of een korte thematische uitdrukking; gebruik geen willekeurige opvulletters.
+- Als een zoekwoord meerdere keren voorkomt (bijvoorbeeld als onderdeel van een langer woord), mogen alle correcte vindplaatsen worden geselecteerd en moeten die samen geen geheime letters bedekken. Controleer dit ook voor het printbare werkblad.
+- Bewaar voor iedere variant de gevalideerde plaatsingen, zodat online oefenen en printen hetzelfde raster gebruiken. Pas deze regels ook toe op toekomstige B1–C2-woordpuzzels.
