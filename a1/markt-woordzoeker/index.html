@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A1 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Begroeten</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Kijk ook omhoog, omlaag en schuin.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -81,39 +81,41 @@
 (function(){
 "use strict";
 const themes={"fruit":{"title":"Fruit","emoji":"🍌","words":["APPEL","BANAAN","DRUIF","PEER","KIWI","MANGO","ANANAS","MANDARIJN","SINAASAPPEL","AARDBEI"],"questions":[{"q":"🍌 Je zoekt een lange gele vrucht die je eerst pelt. Wat koop je?","options":["Een banaan.","Een peer.","Een druif."],"good":0,"why":"Een banaan heeft een schil die je eraf haalt."},{"q":"🍊 Noor wil sap persen van een ronde oranje vrucht. Wat kiest ze?","options":["Een kiwi.","Een sinaasappel.","Een peer."],"good":1,"why":"Van sinaasappels maak je sinaasappelsap."},{"q":"🍇 Aya wil een tros met kleine paarse vruchten. Wat kiest ze?","options":["Appels.","Peren.","Druiven."],"good":2,"why":"Druiven groeien in trossen."},{"q":"🍓 Sam koopt kleine rode vruchten met groene kroontjes. Wat koopt hij?","options":["Aardbeien.","Bananen.","Mandarijnen."],"good":0,"why":"Aardbeien zijn vaak rood met groene kroontjes."}],"secret":"FRUITVERKOPER"},"groente":{"title":"Groente","emoji":"🥕","words":["WORTEL","TOMAAT","KOMKOMMER","PAPRIKA","UI","BROCCOLI","PREI","AUBERGINE","BLOEMKOOL","SPINAZIE"],"questions":[{"q":"🥗 Noor wil iets fris en knapperigs voor haar salade: een lange groene groente. Wat kiest ze?","options":["Een komkommer.","Een bloemkool.","Een aubergine."],"good":0,"why":"Een komkommer is lang en groen."},{"q":"🥕 Sam maakt soep met een oranje groente die onder de grond groeit. Wat koopt hij?","options":["Een tomaat.","Een wortel.","Een paprika."],"good":1,"why":"Wortels groeien onder de grond."},{"q":"🥦 Aya wil een groente met witte roosjes, geen groene. Wat kiest ze?","options":["Broccoli.","Spinazie.","Bloemkool."],"good":2,"why":"Bloemkool heeft witte roosjes."},{"q":"🍃 Sam koopt een groene bladgroente voor het avondeten. Wat is dat?","options":["Spinazie.","Paprika.","Wortel."],"good":0,"why":"Spinazie heeft groene bladeren."}],"secret":"GROENTEMARKT"},"winkelen":{"title":"Kopen en betalen","emoji":"🛒","words":["MARKT","BOODSCHAPPEN","GROENTEBOER","SLAGER","PRIJS","EURO","KILO","GRAM","PINNEN","TASJE"],"questions":[{"q":"⚖️ Noor koopt twee kilo aardappels. Wat meet je in kilo’s?","options":["Het gewicht.","De kleur.","De winkel."],"good":0,"why":"Kilo is een maat voor gewicht."},{"q":"💳 Sam heeft geen contant geld bij zich. Hoe kan hij betalen?","options":["Met muntgeld.","Met pin.","Met briefgeld."],"good":1,"why":"Hij kan pinnen als hij geen contant geld bij zich heeft."},{"q":"💶 Je betaalt voor een kilo appels. Welk woord gebruik je voor het geld in Nederland?","options":["Kilo.","Euro.","Gram."],"good":1,"why":"In Nederland betaal je met euro’s."},{"q":"🛍️ Aya koopt veel groente en kan het niet allemaal dragen. Wat kan ze vragen?","options":["Mag ik een tasje?","Mag ik nog een kilo tomaten?","Mag ik de prijs weten?"],"good":0,"why":"Met een tasje kan ze haar boodschappen dragen."}],"secret":"WINKELMAND"}};
-const layouts={"fruit":{"cols":15,"rows":5,"bins":[["SINAASAPPEL","PEER"],["MANDARIJN","BANAAN"],["AARDBEI","ANANAS"],["APPEL","DRUIF","MANGO"],["KIWI"]]},"groente":{"cols":10,"rows":8,"bins":[["KOMKOMMER"],["AUBERGINE"],["BLOEMKOOL"],["BROCCOLI","UI"],["SPINAZIE"],["PAPRIKA"],["WORTEL","PREI"],["TOMAAT"]]},"winkelen":{"cols":12,"rows":6,"bins":[["BOODSCHAPPEN"],["GROENTEBOER"],["SLAGER","PINNEN"],["MARKT","PRIJS"],["TASJE","EURO"],["KILO","GRAM"]]}};
+const validatedLayouts={"fruit":{"count":99,"data":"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"},"groente":{"count":99,"data":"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"},"winkelen":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="fruit",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+". Maak ook de vragen.");
@@ -209,11 +212,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
 $("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a1-markt-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
