@@ -63,11 +63,11 @@
 <h2 class="print-title">TouwTaal · A2 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Lichaamsdelen</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Kijk ook omhoog, omlaag en schuin.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -81,12 +81,43 @@
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"lichaam":{"title":"Lichaamsdelen","emoji":"🦵","words":["ARM","BUIK","KNIE","RUG","HUID","KIN","ELLEBOOG","ENKEL","VINGER","VOET"],"secret":"LICHAAMSDEEL","cols":8,"rows":7,"questions":[{"q":"Dit lichaamsdeel zit onder je mond.","answer":"kin","why":"Je kin zit onder je mond."},{"q":"Dit deel van je been buig je als je gaat zitten.","answer":"knie","why":"Je buigt je knie."},{"q":"Hier draag je een ring.","answer":"vinger","why":"Een ring draag je om je vinger."},{"q":"Dit deel van je arm buig je als je je hand naar je mond brengt.","answer":"elleboog","why":"Je buigt je elleboog."},{"q":"Dit lichaamsdeel zit in je schoen.","answer":"voet","why":"Je voet zit in je schoen."}]},"klachten":{"title":"Klachten","emoji":"🤒","words":["KOORTS","JEUK","BULT","ALLERGISCH","MISSELIJK","VOELEN","KLACHT","KRABBEN","ZIEK","HOOFDPIJN"],"secret":"GEZONDHEIDSZORG","cols":10,"rows":8,"questions":[{"q":"Je temperatuur is bijvoorbeeld negenendertig graden. Wat heb je?","answer":"koorts","why":"Bij koorts is je temperatuur te hoog."},{"q":"Je wilt steeds aan je huid krabben. Wat heb je?","answer":"jeuk","why":"Je hebt jeuk, dus je wilt krabben."},{"q":"Je hebt het gevoel dat je moet overgeven. Hoe voel je je?","answer":"misselijk","why":"Als je moet overgeven, ben je vaak misselijk."},{"q":"Je kunt niet tegen een bepaald soort eten. Je bent ...","answer":"allergisch","why":"Je kunt allergisch zijn voor eten."},{"q":"Je bent niet gezond en je blijft daarom thuis van je werk. Je bent ...","answer":"ziek","why":"Je bent ziek en gaat niet werken."}]},"hulp":{"title":"Medische hulp","emoji":"🩺","words":["APOTHEEK","HUISARTS","MEDICIJN","RECEPT","ZALF","BALIE","AFSPRAAK","HELPEN","REACTIE","BETERSCHAP"],"secret":"GEZONDHEID","cols":10,"rows":8,"questions":[{"q":"Hier haal je je medicijnen. Waar ben je?","answer":"apotheek","why":"Je haalt medicijnen bij de apotheek."},{"q":"De huisarts schrijft dit voor je. Hiermee weet de apotheek welk medicijn je nodig hebt.","answer":"recept","why":"Op een recept staat welk medicijn je nodig hebt."},{"q":"Welk woord zeg je tegen iemand die ziek is en die je graag snel weer gezond wilt zien?","answer":"beterschap","why":"Met ‘Beterschap!’ wens je iemand toe snel beter te worden."},{"q":"Dit medicijn smeer je op je huid.","answer":"zalf","why":"Je smeert zalf op je huid."},{"q":"Je belt de huisarts. Je kunt donderdag om tien uur komen. Wat heb je nu?","answer":"afspraak","why":"Je hebt een afspraak bij de huisarts."}]}};
+const themes={"lichaam":{"title":"Lichaamsdelen","emoji":"🦵","words":["ARM","BUIK","KNIE","RUG","HUID","KIN","ELLEBOOG","ENKEL","VINGER","VOET"],"secret":"LICHAAMSDEEL","questions":[{"q":"Dit lichaamsdeel zit onder je mond.","answer":"kin","why":"Je kin zit onder je mond."},{"q":"Dit deel van je been buig je als je gaat zitten.","answer":"knie","why":"Je buigt je knie."},{"q":"Hier draag je een ring.","answer":"vinger","why":"Een ring draag je om je vinger."},{"q":"Dit deel van je arm buig je als je je hand naar je mond brengt.","answer":"elleboog","why":"Je buigt je elleboog."},{"q":"Dit lichaamsdeel zit in je schoen.","answer":"voet","why":"Je voet zit in je schoen."}]},"klachten":{"title":"Klachten","emoji":"🤒","words":["KOORTS","JEUK","BULT","ALLERGISCH","MISSELIJK","VOELEN","KLACHT","KRABBEN","ZIEK","HOOFDPIJN"],"secret":"GEZONDHEIDSZORG","questions":[{"q":"Je temperatuur is bijvoorbeeld negenendertig graden. Wat heb je?","answer":"koorts","why":"Bij koorts is je temperatuur te hoog."},{"q":"Je wilt steeds aan je huid krabben. Wat heb je?","answer":"jeuk","why":"Je hebt jeuk, dus je wilt krabben."},{"q":"Je hebt het gevoel dat je moet overgeven. Hoe voel je je?","answer":"misselijk","why":"Als je moet overgeven, ben je vaak misselijk."},{"q":"Je kunt niet tegen een bepaald soort eten. Je bent ...","answer":"allergisch","why":"Je kunt allergisch zijn voor eten."},{"q":"Je bent niet gezond en je blijft daarom thuis van je werk. Je bent ...","answer":"ziek","why":"Je bent ziek en gaat niet werken."}]},"hulp":{"title":"Medische hulp","emoji":"🩺","words":["APOTHEEK","HUISARTS","MEDICIJN","RECEPT","ZALF","BALIE","AFSPRAAK","HELPEN","REACTIE","BETERSCHAP"],"secret":"GEZONDHEID","questions":[{"q":"Hier haal je je medicijnen. Waar ben je?","answer":"apotheek","why":"Je haalt medicijnen bij de apotheek."},{"q":"De huisarts schrijft dit voor je. Hiermee weet de apotheek welk medicijn je nodig hebt.","answer":"recept","why":"Op een recept staat welk medicijn je nodig hebt."},{"q":"Welk woord zeg je tegen iemand die ziek is en die je graag snel weer gezond wilt zien?","answer":"beterschap","why":"Met ‘Beterschap!’ wens je iemand toe snel beter te worden."},{"q":"Dit medicijn smeer je op je huid.","answer":"zalf","why":"Je smeert zalf op je huid."},{"q":"Je belt de huisarts. Je kunt donderdag om tien uur komen. Wat heb je nu?","answer":"afspraak","why":"Je hebt een afspraak bij de huisarts."}]}};
+const validatedLayouts={"lichaam":{"count":1,"data":"CAYfDyEMGAARIyUKIhAABy4OEhcSLQ=="},"klachten":{"count":1,"data":"CgcSPw8SHTgxKDxEHBcAMkUJIQABCQ=="},"hulp":{"count":1,"data":"CgcTDEM8FBsENidFMg4pMB4jOjQACQ=="}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="lichaam",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-const fixedPuzzles={"lichaam":{"board":["E","L","L","E","B","O","O","G","A","E","K","T","E","O","V","R","R","N","L","I","G","I","E","C","M","K","H","U","U","G","H","K","A","E","R","U","N","B","N","N","A","L","M","I","I","S","I","I","D","E","V","E","L","D","K","E"],"positions":{"ARM":[8,16,24],"BUIK":[37,28,19,10],"KNIE":[31,39,47,55],"RUG":[34,27,20],"HUID":[26,35,44,53],"KIN":[54,46,38],"ELLEBOOG":[0,1,2,3,4,5,6,7],"ENKEL":[9,17,25,33,41],"VINGER":[50,43,36,29,22,15],"VOET":[14,13,12,11]},"secretCells":[18,21,23,30,32,40,42,45,48,49,51,52],"cols":8,"rows":7},"klachten":{"board":["G","M","I","S","S","E","L","I","J","K","E","H","O","O","F","D","P","I","J","N","H","C","S","I","G","R","E","L","L","A","Z","V","O","E","L","E","N","O","N","J","D","N","E","B","B","A","R","K","E","T","H","K","L","A","C","H","T","U","E","L","I","D","Z","I","E","K","K","S","Z","U","K","O","O","R","T","S","O","R","G","B"],"positions":{"KOORTS":[70,71,72,73,74,75],"JEUK":[39,48,57,66],"BULT":[79,69,59,49],"ALLERGISCH":[29,28,27,26,25,24,23,22,21,20],"MISSELIJK":[1,2,3,4,5,6,7,8,9],"VOELEN":[31,32,33,34,35,36],"KLACHT":[51,52,53,54,55,56],"KRABBEN":[47,46,45,44,43,42,41],"ZIEK":[62,63,64,65],"HOOFDPIJN":[11,12,13,14,15,16,17,18,19]},"secretCells":[0,10,30,37,38,40,50,58,60,61,67,68,76,77,78],"cols":10,"rows":8},"hulp":{"board":["B","E","T","E","R","S","C","H","A","P","G","E","Z","E","I","T","C","A","E","R","O","K","E","E","H","T","O","P","A","E","N","N","J","I","C","I","D","E","M","I","T","P","E","C","E","R","Z","D","H","L","H","E","L","P","E","N","E","A","I","A","A","F","S","P","R","A","A","K","L","B","D","S","T","R","A","S","I","U","H","F"],"positions":{"APOTHEEK":[28,27,26,25,24,23,22,21],"HUISARTS":[78,77,76,75,74,73,72,71],"MEDICIJN":[38,37,36,35,34,33,32,31],"RECEPT":[45,44,43,42,41,40],"ZALF":[46,57,68,79],"BALIE":[69,59,49,39,29],"AFSPRAAK":[60,61,62,63,64,65,66,67],"HELPEN":[50,51,52,53,54,55],"REACTIE":[19,18,17,16,15,14,13],"BETERSCHAP":[0,1,2,3,4,5,6,7,8,9]},"secretCells":[10,11,12,20,30,47,48,56,58,70],"cols":10,"rows":8}};
-function makeGrid(key){return fixedPuzzles[key];}
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
+  }
+ }
+ return [...ids];
+}
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
  const rd=br-ar,cd=bc-ac,len=Math.max(Math.abs(rd),Math.abs(cd))+1;
@@ -107,9 +138,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+". Maak ook de vragen.");
