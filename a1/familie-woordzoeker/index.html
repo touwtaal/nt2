@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A1 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Begroeten</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Kijk ook omhoog, omlaag en schuin.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -81,39 +81,41 @@
 (function(){
 "use strict";
 const themes={"familie":{"title":"Familieleden","emoji":"👨‍👩‍👧","words":["VADER","MOEDER","BROER","ZUS","OPA","OMA","OOM","TANTE","ZOON","DOCHTER"],"questions":[{"q":"👧 Sara zegt: “Mijn ouders hebben ook een zoon. Hij heet Tim.”\nTim is mijn ...","options":["broer.","oom.","neef."],"good":0,"why":"Sara en Tim hebben dezelfde ouders. Tim is Sara's broer."},{"q":"👵 De moeder van mijn moeder is mijn ...","options":["tante.","oma.","zus."],"good":1,"why":"De moeder van je moeder is je oma."},{"q":"👩 Mijn vader heeft een zus.\nDie vrouw is mijn ...","options":["moeder.","dochter.","tante."],"good":2,"why":"Een zus van je vader is je tante."},{"q":"👶 Sam is de zoon van Aya.\nAya is Sams ...","options":["moeder.","oma.","nicht."],"good":0,"why":"Aya heeft een zoon, Sam. Zij is zijn moeder."}],"secret":"FAMILIEBAND"},"gezin":{"title":"Gezin en familie","emoji":"🏡","words":["FAMILIE","GEZIN","KIND","OUDER","NEEF","NICHT","MEISJE","JONGEN","VROUW","VERJAARDAG"],"questions":[{"q":"👦 De zoon van mijn tante is mijn ...","options":["vader.","neef.","opa."],"good":1,"why":"De zoon van je tante is je neef."},{"q":"👧 De dochter van mijn oom is mijn ...","options":["moeder.","oma.","nicht."],"good":2,"why":"De dochter van je oom is je nicht."},{"q":"🎂 Mijn moeder is morgen jarig.\nWat vieren we?","options":["Haar verjaardag.","Een bruiloft.","Het weekend."],"good":0,"why":"Als iemand jarig is, viert die zijn of haar verjaardag."},{"q":"👨‍👩‍👧 Sam is de vader van Noor.\nSam is een van Noors ...","options":["neven.","ouders.","kinderen."],"good":1,"why":"Een vader is een ouder."}],"secret":"GEZINSVERBAND"},"uiterlijk":{"title":"Uiterlijk","emoji":"👓","words":["HAAR","BRIL","BAARD","SNOR","BLOND","GRIJS","ROOD","KRULLEND","STEIL","KAAL"],"questions":[{"q":"👓 Sara ziet de tekst op het bord slecht.\nWat kan ze dragen?","options":["Een snor.","Een bril.","Een baard."],"good":1,"why":"Een bril kan helpen om beter te zien."},{"q":"👨 Bij Amir groeit haar onder zijn neus, maar niet op zijn kin.\nWat heeft hij?","options":["Een bril.","Een baard.","Een snor."],"good":2,"why":"Haar onder je neus heet een snor."},{"q":"👨‍🦲 Karim heeft geen haar op zijn hoofd.\nHoe ziet hij eruit?","options":["Kaal.","Krullend.","Blond."],"good":0,"why":"Zonder haar op je hoofd ben je kaal."},{"q":"〰️ Noors haar heeft veel krullen.\nHoe is haar haar?","options":["Steil.","Krullend.","Kaal."],"good":1,"why":"Haar met krullen is krullend haar."}],"secret":"HAARKLEURING"}};
-const layouts={"familie":{"cols":11,"rows":5,"bins":[["DOCHTER","ZOON"],["MOEDER","VADER"],["BROER","TANTE"],["ZUS","OPA","OMA"],["OOM"]]},"gezin":{"cols":14,"rows":5,"bins":[["VERJAARDAG","KIND"],["FAMILIE","MEISJE"],["JONGEN","GEZIN"],["OUDER","NICHT","NEEF"],["VROUW"]]},"uiterlijk":{"cols":12,"rows":5,"bins":[["KRULLEND","HAAR"],["BAARD","BLOND"],["GRIJS","STEIL"],["BRIL","SNOR","ROOD"],["KAAL"]]}};
+const validatedLayouts={"familie":{"count":99,"data":"BwcnIzArBiIKGgkXLyEJByAcAgUBKwcHDSkkKSMHGgwlFyosCxkdARoCAy0HBxQQLQoJDR4qICIZGyYaByMlKAAGBwciHg8UAh4tLwYEEAQMChsXFisAKgcHBQEjAAkNKy0aJgsXJSMUMCsZKgYHByIGMAgBHQURDgAoGg8DJQ0qLSkjBwcvDyMFIQUOHiUnAhAdKy4SAwAwBgcHBgIrDQAcIhQmKBooJSMdASIKLAIHBwIGACMiBh8vFgokJiwuASEIHRUbBwcAHCsNCQ0gLg8dDwEmJAYCMBsOFAcHAgYVGg4SHCwlJxAAHS0JDRwfMAYHBxQwLgscABcjJxstLwUTJgoXLAYABwcvEwEGMBQrLQAQAhAjJQcnKxYqBgcHBBwGKS4qIDAIChoMDgInIyAdGxUHBwsjBiQoJBwOIREDEQIEAR0FGjAqBwcPKygjFCwwLiAiBgQCEgAcCAsDLQcHFDAIDRMvLBwmFhAACRUuEhcCLQMHBywwFA8FIRspCwkHCRMDHCAnJAAqBwcGIiQBDCgtKzAuChgCECAELRUcIgcHKg4NCAYCFCIMGB8vGScrDxQmLAIHBwEFKAUdBSMVCQcUIistEi4jJioGBwcNKQwvBgItKxMfBBAcHggoABUjKQcHJwsrMBQwAREWCiwgIxcCBg8kKgAHBw4qKQYgABkLEAQvIS8fJAgCFzAqBwcPKzAIKi4XCwIABQMCEiUNLxopIwcHLioBBiIGJhYdLS8fEQEhBRIPACoHBy8rBiQPEycZIjAiLgQUDioFAg0HBwcHIykkKy8hHxsZCQsDDx4GIg0CLAcHIwcIDSouFycsICwcDwMUMAEZLwUHBycHAQYOKhspHR8rHystEw8vGjAABwcJKQYBIAAbDSQmBRESBgcjMC0rAQcHEy8HDCcjKRsFAyUVAQ8qLhcsADAHBzAsBikMKA8DGgofLx4gBR0mIxsVBwcwLAEpDSkADhAeCRUCEgUhABgjKQcHECwMKi0RCBYjFxIgGgoNKRMoAAYHBxIOKAAqDisdIBQXJSAeAQUsLw0HBwcvEyQBBgIsLhcnHiomJDAQESMNBwcHHAABBiouCxkXFRcjER0NKRovMAAHBxMvBgEUMB4cHy0VFwcJCycrGQAwBwcwLAEkByMpGyYoJhoTAyUJHw0UDgcHCyccISgMAAIHCR0PHREqLgAVBjAHBwEdByoTLwQQIC4sLg0LMBQfIgYqBwcUMA0IEiodLR4uEyEZDQIGHSAAKgcHLyspJBMrCAoSBhIEHx0FARgwACoHByQIEw4HIxkXAgQSBCUnLioaLAYwBwcHCwUoDSkAAi4eLjAPHSsTFRgOFAcHMCwoIyoOIBQnFwkZJxsGHgoHASsHBwgoAyYiBhkpFAQlFSsdHAAaAiowBwcjBykGCwcoGh0tAgACBA8TFisqBgcHIgYoBS8rCwktHxcVJBYSDgMAKgYHBykNKw0MCA4cLy0kFgYEEDAmIywCBwckKAUoLioEEA4AFggGEgEhIxEcIgcHFRkvByouCggTAykbLCAEAAwhFA4HBwEdGhUOKhAEGSUZCy8tJCgJITAGBwcCBgwHLREoGh8PHQ8kFg0pFSoELgcHDysMKgcjCRcBAwUTIREwLAsgKSMHBwUBBiQUMA0ZCRUJFysfHAANCiowBwcrLyQGIgYEAh4sHREdHwgMKBMAKgcHJAwAKBQwJRkDEQMFAgQjBxYBKjAHBysvAQYPLxMhAA4CDhEBFDAjJioGBwcFHRQPJSkKCC0rDQsgIhsXLhkAKgcHMBQrDRwgAAIKDCUjGBYvEwMVDhQHBxwAKi8iAgYEGSkZJzAgIwsGGy0DBwcuKiQGHQUQDgcJAwEEAiUNJikvBQcHDCgvKggoHREYJAkLDwMEIBsGACoHBywwACMGIhMhDBgoGAcXHwMBFikjBwccAAEGJQ0eKhkbCRUCEh0FKSYwAAcHHAAjKBIuFwkRAxMDIR8CBioYKwEHBycHKQYABB4sLR8MCgwaKAgVKhQOBwcBIRUaIgIbCxIGBAYHFS4qCB0pIwcHByMrCAAEHxMhLyQmLSsFHR8iKgYHBykNCA0AHBooIBIuMAIQKw8aLC0DBwcpDQcvBCAjFQ8dDgASEC4qBhgFLwcHBQEqDA0JKRshExknIREAHCYjKwEHBxIqIRwuKgkXIjAbJxMhKCQKDQYABwcGAgwvMCwKCAAOExEPHSMnChwVGwcHIgYIMB4CEgQhERAOHQ8qLgocIykHBwQcKAUjBw8DJyUnKSERMCwGGyIcBwccADAIJAgNCyEtIRMhLywQKRQGAAcHMBAWGxQQBAYtHy0hLS8LBwQBKgAHBw0pKi8lKRAEDBgkGCAeAR0OIwUvBwcBBSoHHiItLyYoJiQjFxIOLBoNBwcHFDAjKC8TAxErLQgYCQcgHAMVBC4HBy8PHCECBgcVCwkZCRMRACArFjAGBwcuKgYkIycOAAwKHQ8lFQIeKRQFLwcHFDAVGi4SDhAlIy0rHiwEAA4mDQcHBwsHMCsdARUjLyEPHwUTFCwOEQYqBwcpDSovJQ0DESgaKx0EEg4uAwYwAAcHCwcoABIuDhwNGyETIR8CBiYjKwEHBwcjBSMkKAIACwkqLBMDMBQhDAQuBwcMKAAoLDAkJggKBBIBDxwgAgUGMAcHCAwnBCsTHhwAAiEtAA4VGRosBjAHByUNLwwIDCkbIxcYJCMVLiopJg4UBwcjBwwHIAAGFC4wCxkQHiklBgMrAQcHABwrDQkNLiwoJiUXIDAFARovDhQHByMLKSQcAA0bDx0fHSIuBgIvGjAABwchAQ0IFDAtLwYEDBomJA4qLRgsAgcHEiohHCwwFgoaGBoMAw8lKQIFBjAHByQIMAgBBR8rCwkLGQsXHAAmKS8F"},"gezin":{"count":99,"data":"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"},"uiterlijk":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="familie",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+". Maak ook de vragen.");
@@ -209,11 +212,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
 $("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a1-familie-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
