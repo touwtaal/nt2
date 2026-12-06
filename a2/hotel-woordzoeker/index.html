@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A2 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Woordzoeker</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Zoek van links naar rechts of van rechts naar links.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -80,40 +80,42 @@
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"groep1":{"title":"Reserveren","emoji":"🔎","words":["KAMER","RECEPTIE","BOEKING","PASPOORT","SLEUTEL","ONTBIJT","NACHT","PRIJS","BETALING","BAGAGE"],"questions":[{"q":"Hier meld je je als je bij het hotel aankomt.","answer":"receptie","why":"Het zoekwoord is receptie."},{"q":"Dit officiële document gebruik je om je identiteit te bewijzen.","answer":"paspoort","why":"Het zoekwoord is paspoort."},{"q":"Zo noem je alle tassen en koffers die je meeneemt.","answer":"bagage","why":"Het zoekwoord is bagage."},{"q":"Dit is de eerste maaltijd van de dag.","answer":"ontbijt","why":"Het zoekwoord is ontbijt."},{"q":"Hiermee open je de deur van je kamer.","answer":"sleutel","why":"Het zoekwoord is sleutel."}],"secret":"WOORDENSCHAT"},"groep2":{"title":"De weg","emoji":"💬","words":["LIFT","TRAP","GANG","VERDIEPING","INGANG","UITGANG","LINKS","RECHTS","RECHTDOOR","PLATTEGROND"],"questions":[{"q":"Hiermee ga je zonder trap naar boven.","answer":"lift","why":"Het zoekwoord is lift."},{"q":"De tweede etage is de tweede ...","answer":"verdieping","why":"Het zoekwoord is verdieping."},{"q":"Door deze lange ruimte loop je naar de kamers.","answer":"gang","why":"Het zoekwoord is gang."},{"q":"Op deze tekening zie je waar alle kamers zijn.","answer":"plattegrond","why":"Het zoekwoord is plattegrond."},{"q":"Je hoeft niet af te slaan. Ga ...","answer":"rechtdoor","why":"Het zoekwoord is rechtdoor."}],"secret":"TAALPLEZIER"},"groep3":{"title":"Klachten","emoji":"📝","words":["LAWAAI","KOUD","WARM","DOUCHE","HANDDOEK","BED","KLACHT","OPLOSSING","SCHOON","BEOORDELING"],"questions":[{"q":"Je hoort zoveel geluid dat je niet kunt slapen. Wat hoor je?","answer":"lawaai","why":"Het zoekwoord is lawaai."},{"q":"Hiermee droog je jezelf af.","answer":"handdoek","why":"Het zoekwoord is handdoek."},{"q":"Hieronder was je jezelf met water.","answer":"douche","why":"Het zoekwoord is douche."},{"q":"Je meldt dat je ontevreden bent over de kamer. Wat dien je in?","answer":"klacht","why":"Het zoekwoord is klacht."},{"q":"Na je verblijf schrijf je online wat je van het hotel vond. Wat schrijf je?","answer":"beoordeling","why":"Het zoekwoord is beoordeling."}],"secret":"TAALVAARDIGHEID"}};
-const layouts={"groep1":{"cols":13,"rows":6,"bins":[["RECEPTIE","KAMER"],["PASPOORT","NACHT"],["BETALING","PRIJS"],["BOEKING","BAGAGE"],["SLEUTEL"],["ONTBIJT"]]},"groep2":{"cols":11,"rows":7,"bins":[["PLATTEGROND"],["VERDIEPING"],["RECHTDOOR"],["UITGANG","LIFT"],["INGANG","LINKS"],["RECHTS","TRAP"],["GANG"]]},"groep3":{"cols":13,"rows":6,"bins":[["BEOORDELING"],["OPLOSSING","KOUD"],["HANDDOEK","WARM"],["LAWAAI","DOUCHE"],["KLACHT","SCHOON"],["BED"]]}};
+const themes={"groep1":{"title":"Reserveren","emoji":"🔎","words":["KAMER","RECEPTIE","BOEKING","PASPOORT","SLEUTEL","ONTBIJT","NACHT","PRIJS","BETALING","BAGAGE"],"questions":[{"q":"Hier meld je je als je bij het hotel aankomt.","answer":"receptie","why":"Het zoekwoord is receptie."},{"q":"Dit officiële document gebruik je om je identiteit te bewijzen.","answer":"paspoort","why":"Het zoekwoord is paspoort."},{"q":"Zo noem je alle tassen en koffers die je meeneemt.","answer":"bagage","why":"Het zoekwoord is bagage."},{"q":"Dit is de eerste maaltijd van de dag.","answer":"ontbijt","why":"Het zoekwoord is ontbijt."},{"q":"Hiermee open je de deur van je kamer.","answer":"sleutel","why":"Het zoekwoord is sleutel."}],"secret":"HOTELRESERVERING"},"groep2":{"title":"De weg","emoji":"💬","words":["LIFT","TRAP","GANG","VERDIEPING","INGANG","UITGANG","LINKS","RECHTS","RECHTDOOR","PLATTEGROND"],"questions":[{"q":"Hiermee ga je zonder trap naar boven.","answer":"lift","why":"Het zoekwoord is lift."},{"q":"De tweede etage is de tweede ...","answer":"verdieping","why":"Het zoekwoord is verdieping."},{"q":"Door deze lange ruimte loop je naar de kamers.","answer":"gang","why":"Het zoekwoord is gang."},{"q":"Op deze tekening zie je waar alle kamers zijn.","answer":"plattegrond","why":"Het zoekwoord is plattegrond."},{"q":"Je hoeft niet af te slaan. Ga ...","answer":"rechtdoor","why":"Het zoekwoord is rechtdoor."}],"secret":"WEGBESCHRIJVING"},"groep3":{"title":"Klachten","emoji":"📝","words":["LAWAAI","KOUD","WARM","DOUCHE","HANDDOEK","BED","KLACHT","OPLOSSING","SCHOON","BEOORDELING"],"questions":[{"q":"Je hoort zoveel geluid dat je niet kunt slapen. Wat hoor je?","answer":"lawaai","why":"Het zoekwoord is lawaai."},{"q":"Hiermee droog je jezelf af.","answer":"handdoek","why":"Het zoekwoord is handdoek."},{"q":"Hieronder was je jezelf met water.","answer":"douche","why":"Het zoekwoord is douche."},{"q":"Je meldt dat je ontevreden bent over de kamer. Wat dien je in?","answer":"klacht","why":"Het zoekwoord is klacht."},{"q":"Na je verblijf schrijf je online wat je van het hotel vond. Wat schrijf je?","answer":"beoordeling","why":"Het zoekwoord is beoordeling."}],"secret":"HOTELCOMFORT"}};
+const validatedLayouts={"groep1":{"count":99,"data":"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"},"groep2":{"count":99,"data":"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"},"groep3":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="groep1",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+".");
@@ -200,11 +203,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
-$("print").addEventListener("click",()=>{window.print()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
+$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-hotel-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
