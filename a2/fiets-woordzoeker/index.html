@@ -62,11 +62,11 @@
 <h2 class="print-title">TouwTaal · A2 · Woordzoeker</h2>
 <p class="print-name">Naam: _____________________________ &nbsp; Datum: ________________</p>
 <h2 id="title">Woordzoeker</h2>
-<p class="hint">Zoek woorden. Kies de eerste en laatste letter. Zoek van links naar rechts of van rechts naar links.</p>
+<p class="hint">Zoek horizontaal, verticaal en schuin, in beide richtingen. Woorden kunnen letters delen. Kies de eerste en laatste letter.</p>
 <p id="count" class="progress" aria-live="polite">Zoek de woorden in het raster.</p>
 <div class="puzzle-flex"><div id="grid" class="letter-grid" role="group" aria-label="Woordzoeker"></div>
 <div><h3>Zoek deze woorden</h3><ul id="words" class="words"></ul></div></div>
-<p class="secret-instruction">Lees de overgebleven letters van links naar rechts, van boven naar beneden.</p>
+<p class="secret-instruction">Komt een zoekwoord meer dan één keer voor? Streep alle vindplaatsen af. Lees daarna de overgebleven letters van links naar rechts, van boven naar beneden.</p>
 <p class="secret-line"><strong>Geheim woord:</strong> <span id="secret-answer" aria-live="polite"></span><span id="secret-print" class="secret-print"></span></p>
 <p id="status" class="feedback" aria-live="polite"></p>
 <div class="buttons">
@@ -80,40 +80,42 @@
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer><script>
 (function(){
 "use strict";
-const themes={"groep1":{"title":"Onderdelen","emoji":"🔎","words":["BAND","KETTING","REM","STUUR","ZADEL","PEDAAL","BEL","LICHT","SLOT","WIEL"],"questions":[{"q":"Dit rubberen onderdeel zit om het wiel.","answer":"band","why":"Het zoekwoord is band."},{"q":"Dit onderdeel brengt de beweging van de pedalen naar het achterwiel.","answer":"ketting","why":"Het zoekwoord is ketting."},{"q":"Hiermee stop je de fiets.","answer":"rem","why":"Het zoekwoord is rem."},{"q":"Hier zit je op tijdens het fietsen.","answer":"zadel","why":"Het zoekwoord is zadel."},{"q":"Hiermee bescherm je je fiets tegen diefstal.","answer":"slot","why":"Het zoekwoord is slot."}],"secret":"SAMENLEREN"},"groep2":{"title":"Reparatie","emoji":"💬","words":["LEK","PLAKKEN","POMP","MONTEUR","GEREEDSCHAP","VENTIEL","REPARATIE","KAPOT","VERVANGEN","WERKPLAATS"],"questions":[{"q":"Hiermee doe je lucht in een band.","answer":"pomp","why":"Het zoekwoord is pomp."},{"q":"Deze persoon repareert je fiets.","answer":"monteur","why":"Het zoekwoord is monteur."},{"q":"Door dit kleine onderdeel gaat lucht in de band.","answer":"ventiel","why":"Het zoekwoord is ventiel."},{"q":"Wat doe je met een gaatje in een binnenband?","answer":"plakken","why":"Het zoekwoord is plakken."},{"q":"In deze ruimte worden fietsen gerepareerd.","answer":"werkplaats","why":"Het zoekwoord is werkplaats."}],"secret":"OEFENING"},"groep3":{"title":"Verkeer","emoji":"📝","words":["FIETSPAD","STOPLICHT","KRUISPUNT","VOORRANG","RICHTING","AFSLAG","OVERSTEKEN","HELM","ROUTE","VERKEER"],"questions":[{"q":"Deze weg is speciaal voor fietsers.","answer":"fietspad","why":"Het zoekwoord is fietspad."},{"q":"Dit geeft rood, oranje of groen licht.","answer":"stoplicht","why":"Het zoekwoord is stoplicht."},{"q":"Hier komen verschillende wegen bij elkaar.","answer":"kruispunt","why":"Het zoekwoord is kruispunt."},{"q":"Als jij dit hebt, mag je eerst rijden.","answer":"voorrang","why":"Het zoekwoord is voorrang."},{"q":"Dit draag je om je hoofd te beschermen.","answer":"helm","why":"Het zoekwoord is helm."}],"secret":"TAALPLEZIER"}};
-const layouts={"groep1":{"cols":7,"rows":8,"bins":[["KETTING"],["PEDAAL"],["STUUR"],["ZADEL"],["LICHT"],["BAND","REM"],["SLOT","BEL"],["WIEL"]]},"groep2":{"cols":16,"rows":5,"bins":[["GEREEDSCHAP","KAPOT"],["WERKPLAATS","POMP"],["REPARATIE","PLAKKEN"],["VERVANGEN","MONTEUR"],["VENTIEL","LEK"]]},"groep3":{"cols":17,"rows":5,"bins":[["OVERSTEKEN","VERKEER"],["STOPLICHT","FIETSPAD"],["KRUISPUNT","VOORRANG"],["RICHTING","AFSLAG"],["ROUTE","HELM"]]}};
+const themes={"groep1":{"title":"Onderdelen","emoji":"🔎","words":["BAND","KETTING","REM","STUUR","ZADEL","PEDAAL","BEL","LICHT","SLOT","WIEL"],"questions":[{"q":"Dit rubberen onderdeel zit om het wiel.","answer":"band","why":"Het zoekwoord is band."},{"q":"Dit onderdeel brengt de beweging van de pedalen naar het achterwiel.","answer":"ketting","why":"Het zoekwoord is ketting."},{"q":"Hiermee stop je de fiets.","answer":"rem","why":"Het zoekwoord is rem."},{"q":"Hier zit je op tijdens het fietsen.","answer":"zadel","why":"Het zoekwoord is zadel."},{"q":"Hiermee bescherm je je fiets tegen diefstal.","answer":"slot","why":"Het zoekwoord is slot."}],"secret":"FIETSTOCHT"},"groep2":{"title":"Reparatie","emoji":"💬","words":["LEK","PLAKKEN","POMP","MONTEUR","GEREEDSCHAP","VENTIEL","REPARATIE","KAPOT","VERVANGEN","WERKPLAATS"],"questions":[{"q":"Hiermee doe je lucht in een band.","answer":"pomp","why":"Het zoekwoord is pomp."},{"q":"Deze persoon repareert je fiets.","answer":"monteur","why":"Het zoekwoord is monteur."},{"q":"Door dit kleine onderdeel gaat lucht in de band.","answer":"ventiel","why":"Het zoekwoord is ventiel."},{"q":"Wat doe je met een gaatje in een binnenband?","answer":"plakken","why":"Het zoekwoord is plakken."},{"q":"In deze ruimte worden fietsen gerepareerd.","answer":"werkplaats","why":"Het zoekwoord is werkplaats."}],"secret":"EENBEURTBIJDEFIETSENMAKER"},"groep3":{"title":"Verkeer","emoji":"📝","words":["FIETSPAD","STOPLICHT","KRUISPUNT","VOORRANG","RICHTING","AFSLAG","OVERSTEKEN","HELM","ROUTE","VERKEER"],"questions":[{"q":"Deze weg is speciaal voor fietsers.","answer":"fietspad","why":"Het zoekwoord is fietspad."},{"q":"Dit geeft rood, oranje of groen licht.","answer":"stoplicht","why":"Het zoekwoord is stoplicht."},{"q":"Hier komen verschillende wegen bij elkaar.","answer":"kruispunt","why":"Het zoekwoord is kruispunt."},{"q":"Als jij dit hebt, mag je eerst rijden.","answer":"voorrang","why":"Het zoekwoord is voorrang."},{"q":"Dit draag je om je hoofd te beschermen.","answer":"helm","why":"Het zoekwoord is helm."}],"secret":"VERKEERSREGELS"}};
+const validatedLayouts={"groep1":{"count":99,"data":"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"},"groep2":{"count":99,"data":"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"},"groep3":{"count":99,"data":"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"}};
 let N=15,R=15;
 const $=id=>document.getElementById(id);
 let theme="groep1",round=1,grid=[],placed={},secretCells=[],found=new Map(),start=-1,answered=new Set(),wordItems=[];
-function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
-function hash(s){let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x}
-function makeGrid(key,version){
- const cfg=layouts[key],rng=seeded(hash(key+":"+version)),board=[],positions={},cols=cfg.cols,rows=cfg.rows;
- function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- const bins=shuffle(cfg.bins.map(a=>[...a]));
- for(const bin of bins){
-  shuffle(bin);const free=cols-bin.reduce((n,w)=>n+w.length,0),gaps=Array(bin.length+1).fill(0);
-  for(let i=0;i<free;i++)gaps[Math.floor(rng()*gaps.length)]++;
-  for(let i=0;i<bin.length;i++){
-   for(let j=0;j<gaps[i];j++)board.push("");
-   const word=bin[i],rev=rng()<.5,letters=rev?[...word].reverse():[...word],ids=[];
-   for(const ch of letters){ids.push(board.length);board.push(ch)}
-   positions[word]=rev?ids.reverse():ids;
+function makeGrid(key,version=1){
+ const pack=validatedLayouts[key], words=themes[key].words, raw=atob(pack.data), stride=2+2*words.length;
+ const offset=((version-1)%pack.count)*stride;
+ const cols=raw.charCodeAt(offset),rows=raw.charCodeAt(offset+1),board=Array(cols*rows).fill(""),positions={};
+ words.forEach((word,i)=>{
+  const a=raw.charCodeAt(offset+2+2*i),b=raw.charCodeAt(offset+3+2*i);
+  const dr=Math.sign(Math.floor(b/cols)-Math.floor(a/cols)),dc=Math.sign(b%cols-a%cols);
+  const ids=Array.from(word,(_,j)=>a+j*(dr*cols+dc));
+  Array.from(word).forEach((ch,j)=>{const id=ids[j];if(board[id]&&board[id]!==ch)throw Error("Ongeldige kruising");board[id]=ch;});
+  positions[word]=ids;
+ });
+ const secretCells=[];board.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
+ const secret=Array.from(themes[key].secret);
+ if(secretCells.length!==secret.length)throw Error("Onjuist geheim woord");
+ secretCells.forEach((id,i)=>board[id]=secret[i]);
+ return {board,positions,secretCells,cols,rows};
+}
+function allWordCells(word){
+ const ids=new Set();
+ for(let a=0;a<grid.length;a++){
+  if(grid[a]!==word[0])continue;
+  const r=Math.floor(a/N),c=a%N;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+   if(!dr&&!dc)continue;
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=R||ec<0||ec>=N)continue;
+   const cells=Array.from(word,(_,i)=>(r+i*dr)*N+c+i*dc);
+   if(cells.map(i=>grid[i]).join("")===word)cells.forEach(i=>ids.add(i));
   }
-  for(let j=0;j<gaps[bin.length];j++)board.push("");
  }
- if(board.length!==cols*rows)throw Error("Onjuist aantal vakjes");
- const flipX=rng()<.5,flipY=rng()<.5,final=Array(cols*rows).fill("");
- function convert(i){const r=Math.floor(i/cols),c=i%cols;return (flipY?rows-1-r:r)*cols+(flipX?cols-1-c:c)}
- board.forEach((ch,i)=>{final[convert(i)]=ch});
- for(const word of themes[key].words)positions[word]=positions[word].map(convert);
- const secretCells=[];
- final.forEach((ch,i)=>{if(!ch)secretCells.push(i)});
- const secret=themes[key].secret;
- if(secretCells.length!==secret.length)throw Error("Aantal geheime letters klopt niet");
- secretCells.forEach((id,i)=>final[id]=secret[i]);
- for(const word of themes[key].words)if(positions[word].map(i=>final[i]).join("")!==word)throw Error("Fout woord: "+word);
- return{board:final,positions,secretCells,cols,rows};
+ return [...ids];
 }
 function path(a,b){
  const ar=Math.floor(a/N),ac=a%N,br=Math.floor(b/N),bc=b%N;
@@ -135,9 +137,10 @@ function tap(i){
  const indices=path(start,i);start=-1;
  let matched;
  if(indices){
-  matched=themes[theme].words.find(w=>!found.has(w)&&placed[w]&&indices.length===placed[w].length&&(indices.every((id,i)=>id===placed[w][i])||indices.every((id,i)=>id===placed[w][placed[w].length-1-i])));
+  const spelling=indices.map(id=>grid[id]).join(""),reverse=Array.from(spelling).reverse().join("");
+  matched=themes[theme].words.find(w=>!found.has(w)&&(w===spelling||w===reverse));
  }
- if(matched){found.set(matched,indices);status("Goed! "+matched.toLowerCase()+" gevonden.");}
+ if(matched){found.set(matched,allWordCells(matched));status("Goed! "+matched.toLowerCase()+" gevonden.");}
  else status("Nog niet. Zoek de eerste en laatste letter van één woord.");
  update();
  if(found.size===themes[theme].words.length)status("Alle woorden gevonden! Het geheime woord is "+themes[theme].secret+".");
@@ -200,11 +203,11 @@ Object.entries(themes).forEach(([key,value])=>{
  button.addEventListener("click",()=>choose(key));$("topics").append(button);
 });
 $("restart").addEventListener("click",()=>draw());
-$("new-grid").addEventListener("click",()=>{round=round%99+1;draw()});
-$("print").addEventListener("click",()=>{window.print()});
+$("new-grid").addEventListener("click",()=>{round=round%validatedLayouts[theme].count+1;draw()});
+$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-fiets-woordzoeker&thema="+encodeURIComponent(theme)+"&les="+round});
 const query=new URLSearchParams(location.search),requested=query.get("thema"),version=Number(query.get("les"));
 if(requested&&themes[requested])theme=requested;
-if(Number.isInteger(version)&&version>=1&&version<=99)round=version;
+if(Number.isInteger(version)&&version>=1&&version<=validatedLayouts[theme].count)round=version;
 document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));
 draw();
 })();</script></body></html>
