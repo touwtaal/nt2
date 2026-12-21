@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="nl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F8F4EE">
+<meta name="description" content="B1 Nederlands oefenen: vaste voorzetsels en frequente werkwoorden, drie moeilijkheden en printbare werkbladen.">
+<title>B1 · Vaste voorzetsels en frequente werkwoorden | TouwTaal NT2</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.practice{max-width:860px;margin:0 auto}.practice-card{background:var(--nav);border:1px solid var(--line);border-radius:22px;padding:clamp(1rem,3.8vw,2rem);margin:1.2rem 0}
+.levels,.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.levels button,.actions button,.answer,.tiles button{min-height:48px;padding:.75rem 1rem;border:2px solid var(--lavender);border-radius:12px;background:white;color:var(--ink);font:700 1rem 'DM Sans',Arial,sans-serif;cursor:pointer}
+.levels button[aria-pressed=true],.actions .primary{background:var(--purple);border-color:var(--purple);color:white}
+.levels button:focus-visible,.actions button:focus-visible,.answer:focus-visible,.tiles button:focus-visible,.fill:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.levels button:hover,.answer:hover:not(:disabled),.tiles button:hover:not(:disabled){border-color:var(--purple)}
+.answer{display:block;width:100%;text-align:left;margin:.65rem 0}.answer.correct{background:#e7f4eb;border-color:#42845c}.answer.wrong{background:#f9e8eb;border-color:#b65e63}.answer:disabled,.tiles button:disabled{cursor:default;opacity:.85}
+.prompt{white-space:pre-line;font:800 clamp(1.12rem,3vw,1.45rem)/1.4 Manrope,Arial,sans-serif;margin:1.25rem 0}
+.steps{font-weight:700;color:var(--muted)}.bar{height:11px;background:var(--line);border-radius:100px;overflow:hidden;margin:.55rem 0 1rem}.bar span{display:block;width:0;height:100%;background:var(--purple);transition:width .2s}
+.feedback{padding:1rem;background:var(--art);border-left:5px solid var(--purple);border-radius:10px;margin-top:1rem;min-height:3rem}.feedback:empty{display:none}
+.fill{width:min(100%,360px);border:2px solid var(--lavender);border-radius:12px;padding:.75rem;font:600 1.12rem 'DM Sans',Arial,sans-serif;min-height:48px}.tiles,.ordered{display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0}
+.ordered{min-height:54px;padding:.65rem;border:2px dashed var(--lavender);border-radius:12px;background:white;align-items:center;font-weight:700;overflow-wrap:anywhere}.tiles button{background:var(--art);padding:.6rem .85rem}
+.actions button:disabled{opacity:.52;cursor:not-allowed}.hint{color:var(--muted);font-size:.95rem}.icon-label{font-size:1.2rem;margin-right:.35rem}.print-only{display:none}
+@media print{
+ @page{size:A4;margin:14mm 16mm}
+ html,body{margin:0!important;padding:0!important;background:white!important;color:#111!important;font:11pt/1.3 Arial,sans-serif!important}
+ .site-header,.hero,.footer,.breadcrumbs,.practice-card:not(.print-only){display:none!important}
+ .wrap,.practice{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+ .practice-card.print-only{display:block!important;padding:0!important;margin:0!important;background:white!important;border:0!important;border-radius:0!important}
+ .print-only h2{font:700 17pt Arial,sans-serif!important;margin:0 0 3mm!important}
+ .print-only .print-detail{margin:0 0 3mm!important}
+ .print-question{break-inside:avoid!important;margin:0 0 2.1mm!important}
+ .print-question p{white-space:pre-line!important;font-size:10.5pt!important;margin:0 0 2mm!important}
+ .print-options{font:10pt/1.45 Arial,sans-serif!important;margin-left:5mm}
+ .print-options span{display:inline-block;margin-right:6mm}
+ .print-line{border-bottom:1px solid #777;height:8mm}
+}
+
+/* Luister en reageer: dezelfde TouwTaal-stijl voor A1 en A2. */
+.prompt-listen{display:flex;align-items:flex-start;gap:.8rem;flex-wrap:wrap}
+.prompt-listen .prompt{flex:1 1 100%;margin-bottom:.25rem}
+.prompt-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.15rem 0 .6rem}
+.answer-row{display:flex;align-items:stretch;gap:.6rem;margin:.6rem 0;min-width:0}
+.answer-row .answer{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
+.sound-button{flex:none;min-height:48px;padding:.6rem .85rem;background:var(--art);color:var(--deep);border:2px solid var(--lavender);border-radius:12px;font:750 .95rem "DM Sans",Arial,sans-serif;cursor:pointer}
+.sound-button:hover{border-color:var(--purple)}
+.sound-button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.sound-button:disabled{opacity:.55}
+.correct-audio{margin:.7rem 0 .1rem}
+@media(max-width:550px){.answer-row{gap:.35rem}.sound-button{font-size:.84rem;padding:.45rem .55rem}.answer-row .answer{padding:.55rem .6rem}}
+.context-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.context-languages{display:flex;gap:.3rem}.context-languages button{background:#fff;border:2px solid var(--lavender);border-radius:9px;color:var(--ink);font:700 .9rem "DM Sans",Arial,sans-serif;padding:.45rem .7rem;min-height:40px;cursor:pointer}.context-languages button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}.context-languages button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.context-text{margin:.4rem 0 0;font-weight:600}#context-support{background:var(--art);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.9rem 0 0}#context-support[hidden]{display:none!important}
+.open-answer{display:block;width:100%;box-sizing:border-box;min-height:92px;resize:vertical;margin:.45rem 0 .65rem;border:2px solid var(--lavender);border-radius:12px;background:white;color:var(--ink);padding:.75rem;font:600 1rem "DM Sans",Arial,sans-serif}.open-answer:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.open-model{display:block;font-weight:800;margin:.55rem 0}.open-label{display:block}.open-note{margin:.5rem 0}
+</style></head>
+<body>
+<a class="skip" href="#inhoud">Ga naar inhoud</a>
+<header class="site-header"><nav class="nav" aria-label="Hoofdnavigatie"><a class="site-label" href="../../index.html"><img src="https://touwtaal.github.io/assets/logo.jpg" alt="TouwTaal" style="height:45px;max-width:155px;object-fit:contain"> <span>NT2-oefeningen</span></a><div class="navlinks"><a href="../../index.html">Alle niveaus</a><a href="https://touwtaal.github.io/">TouwTaal</a></div></nav></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">B1 · Woordenschat</div><h1>Vaste voorzetsels en frequente werkwoorden</h1><p>Leer vaste combinaties herkennen en gebruik ze in gesprekken en berichten.</p></div></section>
+<main class="wrap" id="inhoud"><div class="practice"><div class="breadcrumbs"><a href="../../index.html">Alle niveaus</a> / <a href="../index.html">B1</a> / Vaste voorzetsels</div>
+<section class="practice-card"><span class="pill">Woordenschat · B1</span><h2>Wat ga je oefenen?</h2><p>Je kiest het juiste voorzetsel en gebruikt vaste combinaties in alledaagse situaties.</p><details><summary>Hoe leer je vaste voorzetsels?</summary><p>Leer een werkwoord of uitdrukking samen met het voorzetsel. Het voorzetsel is vaak niet letterlijk te vertalen.</p><p><strong>Rekenen op</strong> iemand → Ik reken op mijn collega.<br><strong>Twijfelen aan</strong> iets → Zij twijfelt aan het voorstel.</p><p>Bij een zaak kun je soms er + voorzetsel gebruiken: Ik reken erop. Ik twijfel eraan.</p></details><h3>Kies een moeilijkheid</h3><div id="levels" class="levels" role="group" aria-label="Kies moeilijkheid"><button type="button" data-level="basis" aria-pressed="true">1 · Basis</button><button type="button" data-level="gemiddeld" aria-pressed="false">2 · Gemiddeld</button><button type="button" data-level="uitdaging" aria-pressed="false">3 · Uitdaging</button></div>
+<p class="hint">10 vragen per niveau. Kies een antwoord, vul een woord in of geef zelf antwoord.</p></section>
+<section class="practice-card" aria-label="Interactieve oefening"><div class="steps" id="step">Vraag 1 van 10</div>
+<div class="bar" id="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fillbar"></span></div>
+<div id="context-support" hidden><div class="context-heading"><span class="hint" id="context-label">Situation</span><div class="context-languages" role="group" aria-label="Situation language / Idioma de la situación"><button type="button" id="context-en" aria-label="English" aria-pressed="true">EN</button><button type="button" id="context-es" aria-label="Español" aria-pressed="false">ES</button></div></div><p class="context-text"><span id="context-emoji" aria-hidden="true"></span> <span id="context-text" lang="en"></span></p></div><div class="prompt-listen"><p class="prompt" id="prompt"></p></div><div class="prompt-actions" id="prompt-audio"></div><p class="hint" id="audio-status" role="status" aria-live="polite"></p><div id="answer-area"></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button type="button" id="check" class="primary" hidden>Controleer</button><button type="button" id="next" class="primary" disabled>Volgende vraag</button><button type="button" id="retry">Opnieuw beginnen</button><button type="button" id="print">Print werkblad</button></div>
+</section>
+<section class="practice-card print-only" aria-label="Printbaar werkblad"><h2>Werkblad B1 · Vaste voorzetsels</h2><p class="print-detail" id="print-level">Basis</p><p class="print-detail">Naam: _________________________________ Datum: ________________</p><div id="print-questions"></div></section>
+<section class="practice-card"><h2>Verder oefenen</h2><p><a href="../index.html#overleggen">Overleggen op het werk →</a></p><p><a href="../index.html">Alle B1-oefeningen →</a></p></section>
+</div></main>
+<footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer>
+<script src="../../assets/speech.js?v=20261128-review1"></script>
+<script>
+(function(){
+"use strict";
+const bank={"basis":[{"type":"choice","q":"Of de buurtbarbecue doorgaat, hangt ___ het weer af.","spoken":"Of de buurtbarbecue doorgaat, hangt … het weer af.","options":["aan","van","op"],"good":1,"why":"Afhangen van: iets bepaalt of iets anders gebeurt."},{"type":"choice","q":"Ik ben benieuwd ___ de uitslag van mijn sollicitatie.","spoken":"Ik ben benieuwd … de uitslag van mijn sollicitatie.","options":["naar","voor","met"],"good":0,"why":"Benieuwd zijn naar: je wilt iets graag weten."},{"type":"choice","q":"Mijn broer ergert zich ___ het lawaai van de buren.","spoken":"Mijn broer ergert zich … het lawaai van de buren.","options":["voor","op","aan"],"good":2,"why":"Zich ergeren aan: iets irriteert je."},{"type":"choice","q":"We hebben enorm genoten ___ het concert.","spoken":"We hebben enorm genoten … het concert.","options":["met","van","bij"],"good":1,"why":"Genieten van: je beleeft ergens plezier aan."},{"type":"choice","q":"Je moet je ___ de verkeersregels houden.","spoken":"Je moet je … de verkeersregels houden.","options":["aan","naar","voor"],"good":0,"why":"Zich houden aan: doen wat is afgesproken of voorgeschreven."},{"type":"choice","q":"Ik wil me aanmelden ___ de cursus die in januari begint.","spoken":"Ik wil me aanmelden … de cursus die in januari begint.","options":["op","aan","voor"],"good":2,"why":"Zich aanmelden voor: opgeven om deel te nemen."},{"type":"choice","q":"Het advies is gebaseerd ___ de resultaten van het onderzoek.","spoken":"Het advies is gebaseerd … de resultaten van het onderzoek.","options":["van","op","naar"],"good":1,"why":"Baseren op: iets als uitgangspunt gebruiken."},{"type":"choice","q":"De nieuwe medewerker moet zich aanpassen ___ de werktijden.","spoken":"De nieuwe medewerker moet zich aanpassen … de werktijden.","options":["aan","voor","over"],"good":0,"why":"Zich aanpassen aan: veranderen zodat je bij de situatie past."},{"type":"fill","q":"We zien af ___ de aankoop, omdat de prijs te hoog is.","spoken":"We zien af … de aankoop, omdat de prijs te hoog is.","answers":["van"],"show":"We zien af van de aankoop, omdat de prijs te hoog is.","why":"Afzien van: besluiten iets niet te doen."},{"type":"fill","q":"___ de cijfers blijkt dat steeds meer mensen met de trein reizen.","spoken":"… de cijfers blijkt dat steeds meer mensen met de trein reizen.","answers":["uit"],"show":"uit de cijfers blijkt dat steeds meer mensen met de trein reizen.","why":"Blijken uit: de cijfers laten iets zien."}],"gemiddeld":[{"type":"choice","q":"De voorzitter wil het overleg afsluiten. Welke zin past?","spoken":"De voorzitter wil het overleg afsluiten. Welke zin past?","options":["We eindigen van een korte samenvatting.","We eindigen aan een korte samenvatting.","We eindigen met een korte samenvatting."],"good":2,"why":"Eindigen met: iets als laatste doen."},{"type":"choice","q":"De gemeente maakt een uitzondering op de gewone regel. Welke zin past?","spoken":"De gemeente maakt een uitzondering op de gewone regel. Welke zin past?","options":["Het besluit wijkt af van de regel.","Het besluit wijkt af naar de regel.","Het besluit wijkt af met de regel."],"good":0,"why":"Afwijken van: anders zijn dan wat gebruikelijk is."},{"type":"choice","q":"Je combineert twee activiteiten. Welke zin is correct?","spoken":"Je combineert twee activiteiten. Welke zin is correct?","options":["Ik combineer mijn opleiding aan mijn baan.","Ik combineer mijn opleiding met mijn baan.","Ik combineer mijn opleiding van mijn baan."],"good":1,"why":"Combineren met: twee dingen samen doen."},{"type":"choice","q":"Welke zin betekent dat iemand veel om een ander geeft?","spoken":"Welke zin betekent dat iemand veel om een ander geeft?","options":["Ze geeft naar haar oma.","Ze geeft aan haar oma.","Ze geeft om haar oma."],"good":2,"why":"Geven om: iemand of iets belangrijk vinden."},{"type":"fill","q":"De planning wijkt af ___ wat we gisteren hebben afgesproken.","spoken":"De planning wijkt af … wat we gisteren hebben afgesproken.","answers":["van"],"show":"De planning wijkt af van wat we gisteren hebben afgesproken.","why":"Afwijken van: anders zijn dan een afspraak, regel of verwachting."},{"type":"fill","q":"Deze afspraak geldt ___ alle medewerkers, ook voor tijdelijke krachten.","spoken":"Deze afspraak geldt … alle medewerkers, ook voor tijdelijke krachten.","answers":["voor"],"show":"Deze afspraak geldt voor alle medewerkers, ook voor tijdelijke krachten.","why":"Gelden voor: van toepassing zijn op."},{"type":"fill","q":"Na de verhuizing had hij heimwee ___ zijn oude buurt.","spoken":"Na de verhuizing had hij heimwee … zijn oude buurt.","answers":["naar"],"show":"Na de verhuizing had hij heimwee naar zijn oude buurt.","why":"Heimwee hebben naar: een vertrouwde plek of situatie missen."},{"type":"fill","q":"De coach richt zijn aandacht op één doel: hij focust ___ de samenwerking.","spoken":"De coach richt zijn aandacht op één doel: hij focust … de samenwerking.","answers":["op"],"show":"De coach richt zijn aandacht op één doel: hij focust op de samenwerking.","why":"Focussen op: je aandacht richten op iets."},{"type":"open","q":"Spreek: je vriend wil weten of jullie morgen kunnen wandelen. Leg uit dat het weer bepaalt of het doorgaat. Gebruik afhangen.","spoken":"Spreek: je vriend wil weten of jullie morgen kunnen wandelen. Leg uit dat het weer bepaalt of het doorgaat. Gebruik afhangen.","show":"Dat hangt van het weer af.","examples":["Of we gaan wandelen, hangt af van het weer."],"why":"Gebruik afhangen van en maak duidelijk wat de beslissing bepaalt.","writing":false},{"type":"open","q":"Schrijf een bericht van twee zinnen aan een collega. Je wilt weten wat de uitkomst van een vergadering is. Gebruik benieuwd.","spoken":"Schrijf een bericht van twee zinnen aan een collega. Je wilt weten wat de uitkomst van een vergadering is. Gebruik benieuwd.","show":"Ik ben benieuwd naar de uitkomst van de vergadering. Kun je me straks even bellen?","examples":["Ik ben benieuwd naar wat jullie hebben besloten. Laat je het me weten?"],"why":"Gebruik benieuwd naar en vraag op een passende manier om informatie.","writing":true}],"uitdaging":[{"type":"open","q":"Spreek: je hebt last van iemand die steeds te laat komt. Leg uit wat je vervelend vindt. Gebruik zich ergeren.","spoken":"Spreek: je hebt last van iemand die steeds te laat komt. Leg uit wat je vervelend vindt. Gebruik zich ergeren.","show":"Ik erger me eraan dat hij steeds te laat komt.","examples":["Ik erger me aan zijn gedrag, omdat we daardoor later beginnen."],"why":"Gebruik zich ergeren aan of eraan dat; benoem het probleem.","writing":false},{"type":"open","q":"Schrijf twee zinnen aan een cursusorganisator. Je wilt deelnemen aan een cursus en vraagt wanneer die begint. Gebruik zich aanmelden.","spoken":"Schrijf twee zinnen aan een cursusorganisator. Je wilt deelnemen aan een cursus en vraagt wanneer die begint. Gebruik zich aanmelden.","show":"Ik wil me graag aanmelden voor de cursus Nederlands. Wanneer begint de volgende groep?","examples":["Ik heb interesse in uw cursus en wil me ervoor aanmelden. Kunt u mij de startdatum sturen?"],"why":"Gebruik zich aanmelden voor of ervoor; stel een duidelijke vraag.","writing":true},{"type":"open","q":"Spreek: een nieuwe collega vindt de werktijden lastig. Geef advies. Gebruik zich aanpassen.","spoken":"Spreek: een nieuwe collega vindt de werktijden lastig. Geef advies. Gebruik zich aanpassen.","show":"Je kunt je geleidelijk aanpassen aan de nieuwe werktijden.","examples":["Probeer je aan te passen aan het rooster en overleg als dat niet lukt."],"why":"Gebruik zich aanpassen aan; geef een haalbaar advies.","writing":false},{"type":"open","q":"Schrijf een kort bericht waarin je een geplande aankoop annuleert vanwege onverwachte kosten. Gebruik afzien.","spoken":"Schrijf een kort bericht waarin je een geplande aankoop annuleert vanwege onverwachte kosten. Gebruik afzien.","show":"We zien af van de aankoop, omdat we onverwachte kosten hebben. Bedankt voor uw tijd.","examples":["Ik heb besloten van de aankoop af te zien. Het past op dit moment niet binnen mijn budget."],"why":"Gebruik afzien van; leg de reden beleefd uit.","writing":true},{"type":"open","q":"Spreek: je team moet een beslissing nemen. Leg uit welke informatie als uitgangspunt moet dienen. Gebruik baseren.","spoken":"Spreek: je team moet een beslissing nemen. Leg uit welke informatie als uitgangspunt moet dienen. Gebruik baseren.","show":"We moeten ons besluit baseren op de ervaringen van de klanten.","examples":["Ik zou het advies op de resultaten van het onderzoek baseren."],"why":"Gebruik baseren op; noem relevante informatie.","writing":false},{"type":"open","q":"Schrijf twee zinnen voor een huisgenoot die afspraken niet nakomt. Gebruik zich houden.","spoken":"Schrijf twee zinnen voor een huisgenoot die afspraken niet nakomt. Gebruik zich houden.","show":"Ik wil dat we ons allebei aan de afspraken houden. Kunnen we voortaan de keuken direct opruimen?","examples":["Houd je alsjeblieft aan het schoonmaakrooster. Dan blijft het huis voor iedereen prettig."],"why":"Gebruik zich houden aan; formuleer een concreet verzoek.","writing":true},{"type":"open","q":"Spreek: vertel hoe je werk en een andere verantwoordelijkheid samen organiseert. Gebruik combineren.","spoken":"Spreek: vertel hoe je werk en een andere verantwoordelijkheid samen organiseert. Gebruik combineren.","show":"Ik combineer mijn werk met de zorg voor mijn kinderen door vaste dagen vrij te houden.","examples":["Ik combineer mijn studie met een bijbaan en maak elke week een planning."],"why":"Gebruik combineren met; vertel hoe je dat doet.","writing":false},{"type":"open","q":"Schrijf een korte reactie op een enquête over een leuke activiteit. Vertel wat je fijn vond en waarom. Gebruik genieten.","spoken":"Schrijf een korte reactie op een enquête over een leuke activiteit. Vertel wat je fijn vond en waarom. Gebruik genieten.","show":"Ik heb genoten van de rondleiding, omdat de gids veel interessante verhalen vertelde.","examples":["Ik genoot vooral van het gesprek met de andere deelnemers. Ik heb veel geleerd."],"why":"Gebruik genieten van; geef een concrete reden.","writing":true},{"type":"open","q":"Spreek: je bent verhuisd naar een andere stad. Vertel wat je soms mist en hoe je daarmee omgaat. Gebruik heimwee.","spoken":"Spreek: je bent verhuisd naar een andere stad. Vertel wat je soms mist en hoe je daarmee omgaat. Gebruik heimwee.","show":"Ik heb soms heimwee naar mijn oude buurt. Daarom bezoek ik mijn vrienden regelmatig.","examples":["Ik heb vooral heimwee naar mijn familie, dus ik bel ze vaak."],"why":"Gebruik heimwee hebben naar; noem ook hoe je ermee omgaat.","writing":false},{"type":"open","q":"Schrijf twee zinnen voor een collega die veel taken tegelijk doet. Adviseer waar diegene de aandacht op moet richten. Gebruik focussen.","spoken":"Schrijf twee zinnen voor een collega die veel taken tegelijk doet. Adviseer waar diegene de aandacht op moet richten. Gebruik focussen.","show":"Je kunt beter focussen op de belangrijkste opdracht. De andere taken kunnen tot morgen wachten.","examples":["Probeer je eerst te focussen op het verslag, zodat je dat op tijd af hebt."],"why":"Gebruik focussen op; geef een concreet en begrijpelijk advies.","writing":true}]};
+const $=id=>document.getElementById(id);
+let level="basis",index=0,correct=0,answered=false,chosenTiles=[],reviewed=0,openGood=0,openWrong=0,contextLang=new URLSearchParams(location.search).get("taal")==="es"?"es":"en",finished=false;
+function renderContext(){const item=bank[level][index];const visible=!finished&&!!item.context;$("context-support").hidden=!visible;if(!visible)return;
+ $("context-text").textContent=item.context[contextLang]||item.context.en;$("context-emoji").textContent=item.context.emoji||"";$("context-text").lang=contextLang;$("context-label").textContent=contextLang==="es"?"Situación":"Situation";$("context-label").lang=contextLang;for(const lng of ["en","es"]){$("context-"+lng).setAttribute("aria-pressed",String(contextLang===lng));}
+}
+function updateTaskLanguage(){
+ const item=bank[level][index],label=$("answer-area").querySelector("label");
+ if(label){label.textContent=item.type==="open"?(item.writing?"Schrijf je antwoord:":"Geef hardop antwoord. Je kunt eventueel notities maken:"):"Vul het voorzetsel in:";label.lang="nl";}
+ if(item.type==="open"){$("check").textContent="Bekijk voorbeeld";const note=$("answer-area").querySelector(".open-note");if(note){note.textContent="Er zijn meerdere goede antwoorden mogelijk.";note.lang="nl";}}
+}
+for(const lng of ["en","es"]){$("context-"+lng).addEventListener("click",()=>{contextLang=lng;renderContext();makePrint();updateTaskLanguage();});}
+function displayText(text){return String(text??"").replace(/\\/g,"").replace(/["“”„«»]/g,"")}
+function spokenQuestion(item){
+ if(item.spoken)return item.spoken;
+ const quoted=item.q.match(/[“"]([^”"]+)[”"]/);
+ if(quoted)return quoted[1];
+ return item.q.split("\n").map(s=>s.replace(/^[^:]{1,24}:\s*/,"").replace(/^[^\p{L}\p{N}]+/u,"").trim()).filter(Boolean).slice(-1)[0]||item.q;
+}
+function say(text,slow){
+ text=displayText(text);
+ if(window.TouwTaalSpeech){window.TouwTaalSpeech.play(text,{slow:!!slow,statusElement:$("audio-status")});return;}
+
+ if(!text||!String(text).trim())return;
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+  $("audio-status").textContent="Audio is niet beschikbaar op dit apparaat. Lees de zin op het scherm.";return;
+ }
+ const synth=window.speechSynthesis;synth.cancel();
+ const speech=new window.SpeechSynthesisUtterance(String(text).replace(/[_]{2,}/g," ").replace(/\s+/g," ").trim());
+ speech.lang="nl-NL";speech.rate=slow?0.55:1.0;
+ const voices=synth.getVoices();const dutch=voices.find(v=>v.lang.toLowerCase()==="nl-nl")||voices.find(v=>v.lang.toLowerCase().startsWith("nl"));
+ if(dutch)speech.voice=dutch;
+ $("audio-status").textContent="";
+ synth.speak(speech);
+}
+function listenButton(getText,label,slow){
+ const b=document.createElement("button");b.type="button";b.className="sound-button";
+ b.textContent=slow?"▶ Langzaam":"🔊 Luister";
+ b.setAttribute("aria-label",label);b.title=label;
+ b.addEventListener("click",()=>say(typeof getText==="function"?getText():getText,slow));
+ return b;
+}
+function norm(v){return v.trim().toLocaleLowerCase("nl-NL").replace(/[.!?]+$/,"").replace(/\s+/g," ")}
+function showProgress(value){const pct=Math.round(value/bank[level].length*100);$("fillbar").style.width=pct+"%";$("progress").setAttribute("aria-valuenow",String(pct))}
+function valid(item){if(item.type==="choice")return displayText(item.options[item.good]);if(item.type==="fill"||item.type==="open")return item.show;return item.answer.join(" ")}
+function mark(ok,item){
+ if(answered)return;answered=true;if(ok)correct++;
+ $("feedback").textContent=(ok?"Goed! ":"Nog niet. Goed is: "+valid(item)+". ")+item.why;
+ const audio=document.createElement("div");audio.className="correct-audio";audio.append(listenButton(valid(item),"Luister naar het goede antwoord",false));$("feedback").append(audio);
+ $("next").disabled=false;$("check").hidden=true;
+}
+function show(){
+ const items=bank[level],item=items[index];answered=false;chosenTiles=[];finished=false;renderContext();
+ $("step").textContent="Vraag "+(index+1)+" van "+items.length;showProgress(index);
+ $("prompt").textContent=displayText(item.q);$("prompt-audio").replaceChildren(listenButton(()=>spokenQuestion(item),"Luister naar de uitspraak",false),listenButton(()=>spokenQuestion(item),"Luister langzaam",true));$("audio-status").textContent="";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===items.length-1?"Bekijk resultaat":"Volgende vraag";$("check").hidden=true;$("check").textContent="Controleer";
+ const zone=$("answer-area");zone.replaceChildren();
+ if(item.type==="choice"){
+  const buttons=[];
+  item.options.forEach((option,n)=>{
+   const row=document.createElement("div");row.className="answer-row";
+   const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=displayText(option);buttons.push(b);
+   b.addEventListener("click",()=>{if(answered)return;const ok=n===item.good;buttons.forEach((k,i)=>{k.disabled=true;k.classList.toggle("correct",i===item.good);k.classList.toggle("wrong",i===n&&!ok)});mark(ok,item)});
+   row.append(b,listenButton(option,"Luister naar antwoord "+(n+1),false));zone.append(row);
+  });
+ }else if(item.type==="fill"){
+  const label=document.createElement("label");label.htmlFor="written-answer";label.textContent=item.context?(contextLang==="es"?"Escribe la palabra:":"Fill in the word:"):"Vul het woord in:";zone.append(label);
+  const input=document.createElement("input");input.id="written-answer";input.className="fill";input.type="text";input.autocomplete="off";input.spellcheck=false;zone.append(input);
+  $("check").hidden=false;$("check").disabled=false;
+  input.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!answered){ev.preventDefault();$("check").click()}});
+  zone.append(listenButton(()=>input.value,"Luister naar wat je hebt ingevuld",false));
+ }else if(item.type==="open"){
+ const label=document.createElement("label");label.className="open-label";label.htmlFor="open-response";zone.append(label);
+ const input=document.createElement("textarea");input.id="open-response";input.className="open-answer";input.rows=3;input.lang="nl";input.spellcheck=false;input.autocomplete="off";zone.append(input);
+ zone.append(listenButton(()=>input.value,"Luister naar jouw antwoord",false));
+ const note=document.createElement("p");note.className="hint open-note";zone.append(note);
+ $("check").hidden=false;$("check").disabled=false;updateTaskLanguage();
+ }else{
+  const label=document.createElement("p");label.className="hint";label.textContent="Tik op de woorden. Maak de zin of vraag.";zone.append(label);
+  const out=document.createElement("div");out.className="ordered";out.id="ordered-text";out.textContent="Tik op de woorden.";zone.append(out);
+  const tiles=document.createElement("div");tiles.className="tiles";zone.append(tiles);
+  item.tiles.forEach((word,i)=>{const b=document.createElement("button");b.type="button";b.textContent=word;b.addEventListener("click",()=>{if(answered||b.disabled)return;b.disabled=true;chosenTiles.push({word,button:b});out.textContent=chosenTiles.map(x=>x.word).join(" ");});tiles.append(b)});
+  zone.append(listenButton(()=>chosenTiles.map(x=>x.word).join(" "),"Luister naar jouw zin",false));
+  const reset=document.createElement("button");reset.className="answer";reset.type="button";reset.textContent="Wis de zin";reset.addEventListener("click",()=>{if(answered)return;chosenTiles.forEach(x=>x.button.disabled=false);chosenTiles=[];out.textContent="Tik op de woorden."});zone.append(reset);
+  $("check").hidden=false;$("check").disabled=false;
+ }
+}
+function check(){if(answered)return;const item=bank[level][index];if(item.type==="choice")return;
+ if(item.type==="open"){
+  const input=$("open-response");
+  if(item.writing&&!input.value.trim()){$("feedback").textContent="Schrijf eerst je antwoord.";return;}
+  $("check").hidden=true;$("next").disabled=true;
+  if(input)input.readOnly=true;
+  if(!window.TouwTaalOpenReview){$("feedback").textContent="De antwoordcontrole is nu niet beschikbaar.";return;}
+  window.TouwTaalOpenReview.show({
+   container:$("feedback"),lang:"nl",answer:input?input.value:"",
+   examples:[item.show,...(item.examples||[])],
+   criteria:item.why,
+   listen:sentence=>listenButton(sentence,"Luister naar het voorbeeldantwoord",false),
+   onVote:ok=>{reviewed++;if(ok)openGood++;else openWrong++;answered=true;$("next").disabled=false;}
+  });
+  return;
+ }
+ let ok=false;
+ if(item.type==="fill"){const input=$("written-answer");if(!input.value.trim()){$("feedback").textContent="Vul eerst een woord in.";return}ok=item.answers.map(norm).includes(norm(input.value));input.disabled=true}
+ else{if(chosenTiles.length!==item.tiles.length){$("feedback").textContent="Gebruik eerst alle woorden.";return}ok=chosenTiles.map(x=>x.word).join(" ")===item.answer.join(" ");}
+ mark(ok,item);
+}
+function finish(){
+ finished=true;renderContext();
+ $("step").textContent="Klaar!";showProgress(bank[level].length);
+ const closed=bank[level].filter(x=>x.type!=="open").length;
+ $("prompt").textContent="Goed: "+(correct+openGood)+" · Fout: "+((closed-correct)+openWrong)+" · Open antwoorden beoordeeld: "+reviewed+". (Gesloten: "+correct+"/"+closed+" goed.)";
+ $("prompt-audio").replaceChildren();$("audio-status").textContent="";
+ $("answer-area").replaceChildren();$("feedback").textContent="Wil je verder oefenen? Kies een andere moeilijkheid of begin opnieuw.";
+ $("next").disabled=true;$("check").hidden=true;
+}
+function start(next){level=next;index=0;correct=0;reviewed=0;openGood=0;openWrong=0;answered=false;document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===next)));makePrint();show();}
+function makePrint(){
+ const titles={basis:"1 · Basis",gemiddeld:"2 · Gemiddeld",uitdaging:"3 · Uitdaging"};
+ $("print-level").textContent=titles[level];$("print-questions").replaceChildren();
+ bank[level].forEach((item,n)=>{
+  const block=document.createElement("div");block.className="print-question";
+  const q=document.createElement("p");const strong=document.createElement("strong");strong.textContent=(n+1)+". ";q.append(strong,document.createTextNode((item.context?item.context[contextLang]+"\n":"")+displayText(item.q)));block.append(q);
+  if(item.type==="choice"){const options=document.createElement("div");options.className="print-options";item.options.forEach((c,i)=>{const span=document.createElement("span");span.textContent="◯ "+displayText(c);options.append(span)});block.append(options)}
+  else if(item.type==="order"){const text=document.createElement("p");text.textContent=item.tiles.join(" · ");block.append(text);const line=document.createElement("div");line.className="print-line";block.append(line)}
+  else{const line=document.createElement("div");line.className="print-line";block.append(line);if(item.writing){const second=line.cloneNode();block.append(second)}}
+  $("print-questions").append(block);
+ });
+}
+document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.level)));
+$("check").addEventListener("click",check);
+$("next").addEventListener("click",()=>{if(!answered)return;if(index===bank[level].length-1)finish();else{index++;show()}});
+$("retry").addEventListener("click",()=>start(level));
+$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=b1-vaste-voorzetsels&niveau="+encodeURIComponent(level)+"&taal="+encodeURIComponent(contextLang)});
+const requested=new URLSearchParams(location.search).get("niveau");start(Object.hasOwn(bank,requested)?requested:"basis");
+})();
+</script></body></html>
