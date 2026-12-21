@@ -39,6 +39,7 @@ body{margin:0;background:#F8F4EE;color:#302C39;font:15px/1.48 Arial,sans-serif}
 (function(){
 "use strict";
 const modules={
+ "b1-vaste-voorzetsels":{title:"B1 · Vaste voorzetsels en frequente werkwoorden",path:"b1/vaste-voorzetsels/",levels:true},
  "a1-extra-grammatica":{title:"A1 · Aanvullende grammatica",path:"a1/extra-grammatica/",levels:true},
  "a2-extra-grammatica":{title:"A2 · Aanvullende grammatica",path:"a2/extra-grammatica/",levels:true},
  "a2-fiets-woordzoeker":{title:"A2 · Woordzoekers Met de fiets",path:"a2/fiets-woordzoeker/"},
@@ -88,7 +89,7 @@ const modules={
  "alfa-a-lsm":{title:"Alfa A · Lees en schrijf je mee?",path:"alfa-a/lezen-schrijven/"},
  "alfa-b-lsm":{title:"Alfa B · Lees en schrijf je mee?",path:"alfa-b/lezen-schrijven/"}
 };
-const query=new URLSearchParams(location.search),key=query.get("oefening"),item=modules[key];
+const query=new URLSearchParams(location.search),key=query.get("oefening"),item=Object.hasOwn(modules,key)?modules[key]:null;
 const frame=document.getElementById("preview"),print=document.getElementById("print"),message=document.getElementById("message");
 if(!item){document.getElementById("title").textContent="Werkblad niet gevonden";message.textContent="Kies eerst een oefening.";document.getElementById("back").href="index.html";frame.hidden=true;return;}
 const levelKeys=["basis","gemiddeld","uitdaging"],levelNames=["1 · Basis","2 · Gemiddeld","3 · Uitdaging"];
