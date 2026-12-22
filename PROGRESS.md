@@ -12,7 +12,7 @@ B1 50%, A2 35%, A1 15% over opeenvolgende rondes. Directe opdrachten gaan voor. 
 | Vaste voorzetsels en frequente werkwoorden | inhoudelijk compleet voor eerste module (30 opdrachten; 12 meerkeuze, 6 invul, 6 spreken, 6 schrijven) | 52 geslaagde statische/gesimuleerde controles; live browser, audio, A4 en docentgoedkeuring nog open |
 | Overleggen op het werk | gedeeltelijk uitgewerkt (5 spreekopdrachten aanwezig) | didactische en technische QA |
 | Onregelmatige werkwoorden | inhoudelijk compleet voor eerste module (30 opdrachten; 12 meerkeuze, 6 invul, 6 spreken, 6 schrijven) | Bijlage 3a geraadpleegd; statische bankcontrole; browser, audio, A4 en docentgoedkeuring open |
-| Scheidbare werkwoorden | ontbreekt als zelfstandige module | brongebonden ontwikkeling |
+| Scheidbare werkwoorden | inhoudelijk compleet voor eerste module (30 opdrachten: 12 keuze, 6 invul, 6 spreken, 6 schrijven) | Bijlage 4 geraadpleegd; vraagbank statisch gecontroleerd; live browser, audio, A4 en docentgoedkeuring open |
 | Hoofdstukmodules 1–11 | ontbreekt als complete reeks | hoofdstukindeling en doelen verifiëren, per hoofdstuk oefeningen maken |
 | Lezen, luisteren, schrijven, spreken | gedeeltelijk uitgewerkt | volledige vaardigheidsdekking |
 | Woordzoekers per thema | ontbreekt | 3 per hoofdstuk na broncontrole en rastervalidatie |
