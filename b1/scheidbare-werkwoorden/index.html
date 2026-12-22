@@ -77,7 +77,7 @@ function renderContext(){const item=bank[level][index];const visible=!finished&&
 }
 function updateTaskLanguage(){
  const item=bank[level][index],label=$("answer-area").querySelector("label");
- if(label){label.textContent=item.type==="open"?(item.writing?"Schrijf je antwoord:":"Geef hardop antwoord. Je kunt eventueel notities maken:"):"Vul het voorzetsel in:";label.lang="nl";}
+ if(label){label.textContent=item.type==="open"?(item.writing?"Schrijf je antwoord:":"Geef hardop antwoord. Je kunt eventueel notities maken:"):"Vul het ontbrekende deel van het werkwoord in:";label.lang="nl";}
  if(item.type==="open"){$("check").textContent="Bekijk voorbeeld";const note=$("answer-area").querySelector(".open-note");if(note){note.textContent="Er zijn meerdere goede antwoorden mogelijk.";note.lang="nl";}}
 }
 for(const lng of ["en","es"]){$("context-"+lng).addEventListener("click",()=>{contextLang=lng;renderContext();makePrint();updateTaskLanguage();});}
@@ -134,7 +134,7 @@ function show(){
    row.append(b,listenButton(option,"Luister naar antwoord "+(n+1),false));zone.append(row);
   });
  }else if(item.type==="fill"){
-  const label=document.createElement("label");label.htmlFor="written-answer";label.textContent="Vul het voorzetsel in:";zone.append(label);
+  const label=document.createElement("label");label.htmlFor="written-answer";label.textContent="Vul het ontbrekende deel van het werkwoord in:";zone.append(label);
   const input=document.createElement("input");input.id="written-answer";input.className="fill";input.type="text";input.autocomplete="off";input.spellcheck=false;zone.append(input);
   $("check").hidden=false;$("check").disabled=false;
   input.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!answered){ev.preventDefault();$("check").click()}});
