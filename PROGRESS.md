@@ -1,6 +1,6 @@
 # TouwTaal NT2 — ontwikkelchecklist
 
-Bijgewerkt: 2026-12-21. Dit is een ontwikkelregister, geen verklaring van volledige ERK-dekking. Geen privébronmateriaal opnemen. Docentgoedkeuring alleen na expliciete goedkeuring. Statussen: ontbreekt, gedeeltelijk uitgewerkt, inhoudelijk compleet, didactisch gecontroleerd, technisch gecontroleerd, gepubliceerd, door docent goedgekeurd. Noteer afzonderlijk statische tests en live tests.
+Bijgewerkt: 2026-12-22. Dit is een ontwikkelregister, geen verklaring van volledige ERK-dekking. Geen privébronmateriaal opnemen. Docentgoedkeuring alleen na expliciete goedkeuring. Statussen: ontbreekt, gedeeltelijk uitgewerkt, inhoudelijk compleet, didactisch gecontroleerd, technisch gecontroleerd, gepubliceerd, door docent goedgekeurd. Noteer afzonderlijk statische tests en live tests.
 
 ## Richtverdeling
 B1 50%, A2 35%, A1 15% over opeenvolgende rondes. Directe opdrachten gaan voor. Alfa, B2, C1 en C2 niet uitbreiden in deze fase.
@@ -19,13 +19,13 @@ B1 50%, A2 35%, A1 15% over opeenvolgende rondes. Directe opdrachten gaan voor. 
 | Hoofdstuktoetsen | ontbreekt | ontwikkelen |
 
 ## A2
-Eerdere inventarisatie: 8 themamodules, 240 vragen; 7/8 met gevarieerde oefenvormen. Niet opnieuw volledig gecontroleerd op 2026-12-21 in deze sessie.
+Eerdere inventarisatie: 8 themamodules, 240 vragen; 8/8 met gevarieerde oefenvormen volgens eerdere inventarisatie plus herbouw Werk en vrije tijd. Niet opnieuw volledig gecontroleerd op 2026-12-21 in deze sessie.
 
 | Thema | Status | Volgende stap |
 |---|---|---|
 | Bij de huisarts | gedeeltelijk uitgewerkt | herbouw uit eerdere commit technisch en didactisch controleren |
 | Met de fiets | gedeeltelijk uitgewerkt | leerdoeldekking controleren |
-| Werk en vrije tijd | gedeeltelijk uitgewerkt | invul- en productieve opdrachten toevoegen |
+| Werk en vrije tijd | inhoudelijk compleet voor 30 opdrachten (12 keuze, 6 invul, 9 spreken, 3 schrijven) | broncontrole officiële checklist, browser, audio, A4 en docentgoedkeuring open |
 | In het hotel | gedeeltelijk uitgewerkt | leerdoeldekking controleren |
 | Sport en toekomst | gedeeltelijk uitgewerkt | herhaling en leerdoeldekking controleren |
 | Film, muziek en cultuur | gedeeltelijk uitgewerkt | herhaling en leerdoeldekking controleren |
