@@ -2,7 +2,7 @@
 <html lang="nl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F8F4EE">
-<meta name="description" content="A2 woordenschat: Praat over je werk, studie, hobby's en een feestje. Drie niveaus en printbaar werkblad.">
+<meta name="description" content="A2 Nederlands oefenen: werk en vrije tijd, drie moeilijkheden en printbare werkbladen.">
 <title>A2 · Werk en vrije tijd | TouwTaal NT2</title>
 <link rel="stylesheet" href="../../styles.css">
 <style>
@@ -32,61 +32,119 @@
  .print-options span{display:inline-block;margin-right:6mm}
  .print-line{border-bottom:1px solid #777;height:8mm}
 }
-#answer-area label{display:block;margin:0 0 .8rem;font-weight:700}#answer-area .fill{display:block;max-width:100%;margin:0 0 .4rem 0}
-.prompt-listen{display:flex;align-items:flex-start;gap:.8rem;flex-wrap:wrap}.prompt-listen .prompt{flex:1 1 100%;margin-bottom:.25rem}.prompt-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.15rem 0 .6rem}.answer-row{display:flex;align-items:stretch;gap:.6rem;margin:.6rem 0;min-width:0}.answer-row .answer{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}.sound-button{flex:none;min-height:48px;padding:.6rem .85rem;background:var(--art);color:var(--deep);border:2px solid var(--lavender);border-radius:12px;font:750 .95rem "DM Sans",Arial,sans-serif;cursor:pointer}.sound-button:hover{border-color:var(--purple)}.sound-button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}.correct-audio{margin:.7rem 0 .1rem}@media(max-width:550px){.answer-row{gap:.35rem}.sound-button{font-size:.84rem;padding:.45rem .55rem}.answer-row .answer{padding:.55rem .6rem}}
+
+/* Luister en reageer: dezelfde TouwTaal-stijl voor A1 en A2. */
+.prompt-listen{display:flex;align-items:flex-start;gap:.8rem;flex-wrap:wrap}
+.prompt-listen .prompt{flex:1 1 100%;margin-bottom:.25rem}
+.prompt-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.15rem 0 .6rem}
+.answer-row{display:flex;align-items:stretch;gap:.6rem;margin:.6rem 0;min-width:0}
+.answer-row .answer{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
+.sound-button{flex:none;min-height:48px;padding:.6rem .85rem;background:var(--art);color:var(--deep);border:2px solid var(--lavender);border-radius:12px;font:750 .95rem "DM Sans",Arial,sans-serif;cursor:pointer}
+.sound-button:hover{border-color:var(--purple)}
+.sound-button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.sound-button:disabled{opacity:.55}
+.correct-audio{margin:.7rem 0 .1rem}
+@media(max-width:550px){.answer-row{gap:.35rem}.sound-button{font-size:.84rem;padding:.45rem .55rem}.answer-row .answer{padding:.55rem .6rem}}
+.context-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.context-languages{display:flex;gap:.3rem}.context-languages button{background:#fff;border:2px solid var(--lavender);border-radius:9px;color:var(--ink);font:700 .9rem "DM Sans",Arial,sans-serif;padding:.45rem .7rem;min-height:40px;cursor:pointer}.context-languages button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}.context-languages button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.context-text{margin:.4rem 0 0;font-weight:600}#context-support{background:var(--art);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.9rem 0 0}#context-support[hidden]{display:none!important}
+.open-answer{display:block;width:100%;box-sizing:border-box;min-height:92px;resize:vertical;margin:.45rem 0 .65rem;border:2px solid var(--lavender);border-radius:12px;background:white;color:var(--ink);padding:.75rem;font:600 1rem "DM Sans",Arial,sans-serif}.open-answer:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.open-model{display:block;font-weight:800;margin:.55rem 0}.open-label{display:block}.open-note{margin:.5rem 0}
 </style></head>
 <body>
 <a class="skip" href="#inhoud">Ga naar inhoud</a>
 <header class="site-header"><nav class="nav" aria-label="Hoofdnavigatie"><a class="site-label" href="../../index.html"><img src="https://touwtaal.github.io/assets/logo.jpg" alt="TouwTaal" style="height:45px;max-width:155px;object-fit:contain"> <span>NT2-oefeningen</span></a><div class="navlinks"><a href="../../index.html">Alle niveaus</a><a href="https://touwtaal.github.io/">TouwTaal</a></div></nav></header>
-<section class="hero"><div class="hero-inner"><div class="eyebrow">Niveau A2</div><h1>Werk en vrije tijd</h1><p>Praat over je werk, studie, hobby's en een feestje.</p></div></section>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">A2 · Woordenschat</div><h1>Werk en vrije tijd</h1><p>Praat over je werk, studie, hobby’s en een feestje.</p></div></section>
 <main class="wrap" id="inhoud"><div class="practice"><div class="breadcrumbs"><a href="../../index.html">Alle niveaus</a> / <a href="../index.html">A2</a> / Werk en vrije tijd</div>
-<section class="practice-card"><span class="pill">A2 · Woordenschat</span><h2>Wat ga je oefenen?</h2><p>Oefen woorden voor beroepen, studeren, hobby's en feliciteren. Reageer passend in een gesprek.</p><h3>Kies een moeilijkheid</h3><div id="levels" class="levels" role="group" aria-label="Kies moeilijkheid"><button type="button" data-level="basis" aria-pressed="true">1 · Basis</button><button type="button" data-level="gemiddeld" aria-pressed="false">2 · Gemiddeld</button><button type="button" data-level="uitdaging" aria-pressed="false">3 · Uitdaging</button></div>
-<p class="hint">10 vragen per niveau. Kies het antwoord, vul een woord in of maak een zin.</p></section>
+<section class="practice-card"><span class="pill">Woordenschat · A2</span><h2>Wat ga je oefenen?</h2><p>Je vraagt en vertelt over werk, studie en hobby’s, feliciteert iemand en voert een kort gesprek op een feest.</p><h3>Kies een moeilijkheid</h3><div id="levels" class="levels" role="group" aria-label="Kies moeilijkheid"><button type="button" data-level="basis" aria-pressed="true">1 · Basis</button><button type="button" data-level="gemiddeld" aria-pressed="false">2 · Gemiddeld</button><button type="button" data-level="uitdaging" aria-pressed="false">3 · Uitdaging</button></div>
+<p class="hint">10 vragen per niveau. Kies een antwoord, vul een woord in of geef zelf antwoord.</p></section>
 <section class="practice-card" aria-label="Interactieve oefening"><div class="steps" id="step">Vraag 1 van 10</div>
 <div class="bar" id="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fillbar"></span></div>
-<div class="prompt-listen"><p class="prompt" id="prompt"></p></div><div class="prompt-actions" id="prompt-audio"></div><p class="hint" id="audio-status" role="status" aria-live="polite"></p><div id="answer-area"></div>
+<div id="context-support" hidden><div class="context-heading"><span class="hint" id="context-label">Situation</span><div class="context-languages" role="group" aria-label="Situation language / Idioma de la situación"><button type="button" id="context-en" aria-label="English" aria-pressed="true">EN</button><button type="button" id="context-es" aria-label="Español" aria-pressed="false">ES</button></div></div><p class="context-text"><span id="context-emoji" aria-hidden="true"></span> <span id="context-text" lang="en"></span></p></div><div class="prompt-listen"><p class="prompt" id="prompt"></p></div><div class="prompt-actions" id="prompt-audio"></div><p class="hint" id="audio-status" role="status" aria-live="polite"></p><div id="answer-area"></div>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div class="actions"><button type="button" id="check" class="primary" hidden>Controleer</button><button type="button" id="next" class="primary" disabled>Volgende vraag</button><button type="button" id="retry">Opnieuw beginnen</button><button type="button" id="print">Print werkblad</button></div>
 </section>
 <section class="practice-card print-only" aria-label="Printbaar werkblad"><h2>Werkblad A2 · Werk en vrije tijd</h2><p class="print-detail" id="print-level">Basis</p><p class="print-detail">Naam: _________________________________ Datum: ________________</p><div id="print-questions"></div></section>
-</div><section class="practice-card" id="a2-woordzoekers"><h2>Woordzoekers</h2><p>Herhaal de woorden in drie woordgroepen.</p><p><a href="../werk-vrije-tijd-woordzoeker/" style="font-weight:800;color:var(--deep)">Open de woordzoekers →</a></p></section></main>
+<section class="practice-card" id="a2-woordzoekers"><h2>Woordzoekers</h2><p>Herhaal de woorden in drie woordgroepen.</p><p><a href="../werk-vrije-tijd-woordzoeker/" style="font-weight:800;color:var(--deep)">Open de woordzoekers →</a></p></section>
+</div></main>
 <footer class="footer"><p>Learn Dutch with confidence.</p><p><a href="https://touwtaal.github.io/">TouwTaal</a></p></footer>
-<script src="../../assets/speech.js?v=20261111-safari3"></script>
+<script src="../../assets/speech.js?v=20261128-review1"></script>
 <script>
 (function(){
 "use strict";
-const bank={"basis":[{"type":"choice","q":"Collega: “Wat voor werk doe je?”","spoken":"Wat voor werk doe je?","options":["Ik werk op een middelbare school.","Ik werk vier dagen per week.","Ik werk als docent."],"good":2,"why":"De vraag gaat over het beroep. ‘Als docent’ noemt een beroep."},{"type":"choice","q":"Collega: “Waar werk je?”","spoken":"Waar werk je?","options":["In een winkel in het centrum.","Bij de kassa, meestal.","Sinds ik hier woon."],"good":0,"why":"‘Waar’ vraagt naar de werkplek. De winkel is een werkplek."},{"type":"choice","q":"Collega: “Hoelang werk je hier?”","spoken":"Hoelang werk je hier?","options":["Nog tot volgende zomer.","Sinds januari vorig jaar.","Vanaf volgende maand."],"good":1,"why":"‘Sinds’ geeft aan wanneer het werk begon en nog doorgaat."},{"type":"choice","q":"Cursist: “Wat studeer je?”","spoken":"Wat studeer je?","options":["Aan een universiteit.","Drie avonden per week.","Ik studeer economie."],"good":2,"why":"De vraag gaat over het onderwerp van de studie."},{"type":"choice","q":"Collega: “Wanneer begin je met je nieuwe baan?”","spoken":"Wanneer begin je met je nieuwe baan?","options":["Volgende maandag.","Vorige maandag.","Al drie weken."],"good":0,"why":"Begin je vraagt naar een toekomstig begin."},{"type":"choice","q":"Nieuwe buur: “Wat doe je in je vrije tijd?”","spoken":"Wat doe je in je vrije tijd?","options":["Ik ben meestal op vrijdag vrij.","Ik speel gitaar met vrienden.","Ik werk vaak in het weekend."],"good":1,"why":"De vraag gaat over een activiteit in je vrije tijd."},{"type":"choice","q":"Collega: “Doe je aan sport?”","spoken":"Doe je aan sport?","options":["Ja, ik kijk naar sport op tv.","Ja, ik verkoop sportkleding.","Ja, ik zwem elke week."],"good":2,"why":"Doe je aan sport vraagt of je zelf sport."},{"type":"choice","q":"Docent: “Wat wil je later worden?”","spoken":"Wat wil je later worden?","options":["Ik wil verpleegkundige worden.","Ik ben verpleegkundige.","Ik was verpleegkundige."],"good":0,"why":"Willen worden gaat over de toekomst."},{"type":"choice","q":"Vriendin: “Gefeliciteerd met je verjaardag!”","spoken":"Gefeliciteerd met je verjaardag!","options":["Jammer voor jou!","Dank je wel!","Tot morgen!"],"good":1,"why":"Je bedankt iemand voor de felicitatie."},{"type":"choice","q":"Vriend: “Kom je zaterdag naar mijn feestje?”","spoken":"Kom je zaterdag naar mijn feestje?","options":["Ja, vorige zaterdag was ik er.","Ja, ik kom volgende maand.","Ja, zaterdag kan ik."],"good":2,"why":"Je reageert op de uitnodiging voor zaterdag."}],"gemiddeld":[{"type":"choice","q":"Collega: “Werk je fulltime of parttime?”","spoken":"Werk je fulltime of parttime?","options":["Ik werk drie dagen per week.","Ik werk sinds drie jaar.","Ik werk in drie winkels."],"good":0,"why":"Drie dagen per week beschrijft parttime werk."},{"type":"choice","q":"Collega: “Waarom loop je stage?”","spoken":"Waarom loop je stage?","options":["Om vakantie te vieren.","Om ervaring op te doen.","Om een diploma op te halen."],"good":1,"why":"Tijdens een stage leer je het werk."},{"type":"choice","q":"Collega: “Wat heb je gisteren op je werk gedaan?”","spoken":"Wat heb je gisteren op je werk gedaan?","options":["Ik ga klanten helpen.","Ik help morgen klanten.","Ik heb klanten geholpen."],"good":2,"why":"Heb je gedaan vraagt naar een gebeurtenis in het verleden."},{"type":"choice","q":"Studiegenoot: “Hoe lang duurt je opleiding nog?”","spoken":"Hoe lang duurt je opleiding nog?","options":["Nog twee jaar.","Al twee jaar geleden.","Sinds twee jaar."],"good":0,"why":"Nog twee jaar drukt resterende tijd uit."},{"type":"choice","q":"Vriend: “Hoe vaak speel je gitaar?”","spoken":"Hoe vaak speel je gitaar?","options":["Sinds ik tien ben.","Twee keer per week.","In de muziekschool."],"good":1,"why":"Hoe vaak vraagt naar frequentie."},{"type":"choice","q":"Collega: “Wat vind je leuk aan je werk?”","spoken":"Wat vind je leuk aan je werk?","options":["Ik werk op de afdeling.","Ik begin om acht uur.","Het contact met mensen."],"good":2,"why":"Wat vind je leuk vraagt naar je mening."},{"type":"choice","q":"Vriend: “Wat voor nieuws heb je?”","spoken":"Wat voor nieuws heb je?","options":["Ik heb een nieuwe baan!","Ik zoek vorig jaar werk.","Ik werk meestal thuis."],"good":0,"why":"Een nieuwe baan is hier nieuws."},{"type":"choice","q":"Collega: “Wat doe je tijdens je stage?”","spoken":"Wat doe je tijdens je stage?","options":["Ik begin over drie maanden.","Ik help mee in het ziekenhuis.","Ik studeer in Delft."],"good":1,"why":"Wat doe je vraagt naar werkzaamheden."},{"type":"choice","q":"Vriendin: “Zullen we zondag naar het feest gaan?”","spoken":"Zullen we zondag naar het feest gaan?","options":["Ja, gisteren was ik vrij.","Ja, volgende maand ben ik vrij.","Ja, zondag ben ik vrij."],"good":2,"why":"Je reageert op het voorgestelde moment."},{"type":"choice","q":"Collega: “Van harte gefeliciteerd met je diploma!”","spoken":"Van harte gefeliciteerd met je diploma!","options":["Dank je, ik ben blij!","Dank je, ik ben morgen jarig.","Dank je, ik moet nog examen doen."],"good":0,"why":"Je reageert op een behaald diploma."}],"uitdaging":[{"type":"choice","q":"Collega: “Wat deed je voordat je hier ging werken?”","spoken":"Wat deed je voordat je hier ging werken?","options":["Ik ga in een restaurant werken.","Ik werkte in een restaurant.","Ik werk morgen in een restaurant."],"good":1,"why":"Voordat vraagt naar een eerdere periode."},{"type":"choice","q":"Collega: “Heb je al gesolliciteerd op die baan?”","spoken":"Heb je al gesolliciteerd op die baan?","options":["Ja, ik ga volgende week reageren.","Ja, ik reageer nu voor het eerst.","Ja, ik heb gisteren gereageerd."],"good":2,"why":"Al gesolliciteerd vraagt of het gebeurd is."},{"type":"choice","q":"Collega: “Wat voor ervaring heb je met klanten?”","spoken":"Wat voor ervaring heb je met klanten?","options":["Ik heb twee jaar in een winkel gewerkt.","Ik ga twee jaar in een winkel werken.","Ik wil ooit in een winkel werken."],"good":0,"why":"Ervaring beschrijf je met werk dat je al hebt gedaan."},{"type":"choice","q":"Studiegenoot: “Waarom heb je voor deze studie gekozen?”","spoken":"Waarom heb je voor deze studie gekozen?","options":["Omdat ik morgen met mensen ga werken.","Omdat ik graag met mensen werk.","Omdat de les om acht uur begint."],"good":1,"why":"Waarom vraagt naar een reden."},{"type":"choice","q":"Vriend: “Ik heb mijn examen gehaald!”","spoken":"Ik heb mijn examen gehaald!","options":["Wat vervelend, beterschap!","Wat jammer, misschien volgende keer.","Wat goed, gefeliciteerd!"],"good":2,"why":"Bij goed nieuws past feliciteren."},{"type":"choice","q":"Collega: “Sinds wanneer werk je als verpleegkundige?”","spoken":"Sinds wanneer werk je als verpleegkundige?","options":["Sinds vorig jaar.","Vanaf volgend jaar.","Tot vorige week."],"good":0,"why":"Sinds wanneer vraagt wanneer het begonnen is."},{"type":"choice","q":"Vriend: “Waar heb je afgelopen weekend gewandeld?”","spoken":"Waar heb je afgelopen weekend gewandeld?","options":["Volgend weekend bij Haarlem.","In de duinen bij Haarlem.","Twee uur lang."],"good":1,"why":"Waar vraagt naar de plaats."},{"type":"choice","q":"Collega: “Wat doe je als je vrij bent?”","spoken":"Wat doe je als je vrij bent?","options":["Dan werk ik bij klanten.","Dan zit ik op kantoor.","Dan maak ik muziek."],"good":2,"why":"Vrije tijd is tijd buiten het werk."},{"type":"choice","q":"Collega: “Kun je iets vertellen over je bijbaantje?”","spoken":"Kun je iets vertellen over je bijbaantje?","options":["Ik werk elke zaterdag in een café.","Ik wil vroeger in een café werken.","Ik ben over tien jaar in een café."],"good":0,"why":"Je vertelt concreet over het werk."},{"type":"choice","q":"Vriend: “Ik kan zaterdag niet. Kan het ook zondag?”","spoken":"Ik kan zaterdag niet. Kan het ook zondag?","options":["Nee, zaterdag komt goed uit.","Ja, zondag komt goed uit.","Ja, vorige zondag was leuk."],"good":1,"why":"Je reageert op het nieuwe voorstel."}]};
+const bank={"basis":[{"type":"choice","q":"Collega: “Wat voor werk doe je?”","spoken":"Wat voor werk doe je?","options":["Ik werk op een middelbare school.","Ik werk vier dagen per week.","Ik werk als docent."],"good":2,"why":"De vraag gaat over het beroep. ‘Als docent’ noemt een beroep."},{"type":"choice","q":"Collega: “Waar werk je?”","spoken":"Waar werk je?","options":["In een winkel in het centrum.","Sinds vorige maand.","Vier dagen per week."],"good":0,"why":"‘Waar’ vraagt naar de werkplek. De winkel is een werkplek."},{"type":"choice","q":"Collega: “Hoelang werk je hier?”","spoken":"Hoelang werk je hier?","options":["Nog tot volgende zomer.","Sinds januari vorig jaar.","Vanaf volgende maand."],"good":1,"why":"‘Sinds’ geeft aan wanneer het werk begon en nog doorgaat."},{"type":"choice","q":"Cursist: “Wat studeer je?”","spoken":"Wat studeer je?","options":["Aan een universiteit.","Drie avonden per week.","Ik studeer economie."],"good":2,"why":"De vraag gaat over het onderwerp van de studie."},{"type":"choice","q":"Je begint volgende week met een nieuwe baan. Collega: Wanneer begin je?","spoken":"Wanneer begin je?","options":["Volgende maandag.","Vorige maandag.","Al drie weken."],"good":0,"why":"Volgende maandag is een moment in de toekomst."},{"type":"choice","q":"Nieuwe buur: “Wat doe je in je vrije tijd?”","spoken":"Wat doe je in je vrije tijd?","options":["Ik ben meestal op vrijdag vrij.","Ik speel gitaar met vrienden.","Ik werk vaak in het weekend."],"good":1,"why":"De vraag gaat over een activiteit in je vrije tijd."},{"type":"choice","q":"Collega: “Doe je aan sport?”","spoken":"Doe je aan sport?","options":["Ja, ik kijk naar sport op tv.","Ja, ik verkoop sportkleding.","Ja, ik zwem elke week."],"good":2,"why":"Doe je aan sport vraagt of je zelf sport."},{"type":"choice","q":"Docent: “Wat wil je later worden?”","spoken":"Wat wil je later worden?","options":["Ik wil verpleegkundige worden.","Ik ben verpleegkundige.","Ik was verpleegkundige."],"good":0,"why":"Willen worden gaat over de toekomst."},{"type":"fill","q":"Ik ben vandaag jarig. — Gefeliciteerd ___ je verjaardag!","spoken":"Ik ben vandaag jarig. — Gefeliciteerd ___ je verjaardag!","answers":["met"],"show":"met","why":"Je feliciteert iemand met iets."},{"type":"fill","q":"Ik speel graag piano. Dat is mijn ___. (hobby / beroep)","spoken":"Ik speel graag piano. Dat is mijn ___. (hobby / beroep)","answers":["hobby"],"show":"hobby","why":"Een hobby doe je graag in je vrije tijd."}],"gemiddeld":[{"type":"choice","q":"Collega: “Werk je fulltime of parttime?”","spoken":"Werk je fulltime of parttime?","options":["Ik werk drie dagen per week.","Ik werk sinds drie jaar.","Ik werk in drie winkels."],"good":0,"why":"Drie dagen per week beschrijft parttime werk."},{"type":"choice","q":"Collega: “Waarom loop je stage?”","spoken":"Waarom loop je stage?","options":["Om vakantie te vieren.","Om ervaring op te doen.","Om een diploma op te halen."],"good":1,"why":"Tijdens een stage leer je het werk."},{"type":"choice","q":"Collega: “Wat heb je gisteren op je werk gedaan?”","spoken":"Wat heb je gisteren op je werk gedaan?","options":["Ik ga klanten helpen.","Ik help morgen klanten.","Ik heb klanten geholpen."],"good":2,"why":"Heb je gedaan vraagt naar een gebeurtenis in het verleden."},{"type":"choice","q":"Studiegenoot: “Hoe lang duurt je opleiding nog?”","spoken":"Hoe lang duurt je opleiding nog?","options":["Nog twee jaar.","Al twee jaar geleden.","Sinds twee jaar."],"good":0,"why":"Nog twee jaar drukt resterende tijd uit."},{"type":"fill","q":"Ik loop stage ___ een ziekenhuis. (in / naar)","spoken":"Ik loop stage ___ een ziekenhuis. (in / naar)","answers":["in"],"show":"in","why":"In geeft de werkplek aan."},{"type":"fill","q":"Ik werk al twee jaar ___ kapper. (als / met)","spoken":"Ik werk al twee jaar ___ kapper. (als / met)","answers":["als"],"show":"als","why":"Als staat voor het beroep."},{"type":"fill","q":"Ik ga twee keer ___ week zwemmen.","spoken":"Ik ga twee keer ___ week zwemmen.","answers":["per"],"show":"per","why":"Per week geeft aan hoe vaak."},{"type":"fill","q":"Mijn zus heeft haar diploma gehaald. Van ___ gefeliciteerd!","spoken":"Mijn zus heeft haar diploma gehaald. Van ___ gefeliciteerd!","answers":["harte"],"show":"harte","why":"Van harte gefeliciteerd is een vaste uitdrukking."},{"type":"open","q":"Je ontmoet iemand op een feest. Vraag naar zijn of haar werk en hobby.","spoken":"Je ontmoet iemand op een feest. Vraag naar zijn of haar werk en hobby.","show":"Wat voor werk doe je? Wat doe je graag in je vrije tijd?","examples":["Waar werk je? Heb je een hobby?"],"why":"Stel twee begrijpelijke vragen: één over werk en één over vrije tijd.","writing":false},{"type":"open","q":"Je kunt niet naar een feestje. Schrijf een kort bericht: bedank voor de uitnodiging en geef een reden.","spoken":"Je kunt niet naar een feestje. Schrijf een kort bericht: bedank voor de uitnodiging en geef een reden.","show":"Bedankt voor de uitnodiging! Ik kan helaas niet komen, want ik moet werken.","examples":["Wat leuk dat je me uitnodigt! Helaas ben ik die dag op vakantie."],"why":"Bedank en geef een begrijpelijke reden.","writing":true}],"uitdaging":[{"type":"open","q":"Vertel over je werk of studie. Noem wat je doet en waar.","spoken":"Vertel over je werk of studie. Noem wat je doet en waar.","show":"Ik werk als kok in een restaurant.","examples":["Ik studeer Nederlands op een taalschool."],"why":"Noem een activiteit of beroep en een plaats.","writing":false},{"type":"open","q":"Vertel wat je vroeger deed en wat je nu doet.","spoken":"Vertel wat je vroeger deed en wat je nu doet.","show":"Vroeger werkte ik in een winkel. Nu werk ik op kantoor.","examples":["Vroeger studeerde ik economie. Nu zoek ik werk."],"why":"Maak het verschil tussen vroeger en nu duidelijk.","writing":false},{"type":"open","q":"Vraag een nieuwe collega naar zijn werkervaring.","spoken":"Vraag een nieuwe collega naar zijn werkervaring.","show":"Waar heb je vroeger gewerkt?","examples":["Heb je eerder in een winkel gewerkt?"],"why":"Stel een vraag over eerdere werkervaring.","writing":false},{"type":"open","q":"Vertel over een hobby. Zeg hoe vaak je die doet en waarom je die leuk vindt.","spoken":"Vertel over een hobby. Zeg hoe vaak je die doet en waarom je die leuk vindt.","show":"Ik wandel elke zondag. Ik vind de natuur mooi.","examples":["Ik zwem twee keer per week, want ik word er rustig van."],"why":"Noem een hobby, frequentie en reden.","writing":false},{"type":"open","q":"Een vriendin vertelt dat ze haar examen heeft gehaald. Reageer en stel een vraag.","spoken":"Een vriendin vertelt dat ze haar examen heeft gehaald. Reageer en stel een vraag.","show":"Wat goed, gefeliciteerd! Ga je het vieren?","examples":["Gefeliciteerd! Was het examen moeilijk?"],"why":"Feliciteer en stel een passende vervolgvraag.","writing":false},{"type":"open","q":"Je bent op een feest en kent niemand. Begin een gesprek met twee vragen.","spoken":"Je bent op een feest en kent niemand. Begin een gesprek met twee vragen.","show":"Hoi, ik ben Sam. Hoe ken jij de jarige? Woon je hier in de buurt?","examples":["Hallo! Hoe heet je? Ben je hier vaker geweest?"],"why":"Begroet iemand en stel twee passende vragen.","writing":false},{"type":"open","q":"Schrijf een bericht aan een vriend. Nodig hem uit voor een activiteit in het weekend. Noem dag en tijd.","spoken":"Schrijf een bericht aan een vriend. Nodig hem uit voor een activiteit in het weekend. Noem dag en tijd.","show":"Zullen we zaterdag om twee uur gaan fietsen?","examples":["Heb je zin om zondag om elf uur te wandelen?"],"why":"Noem activiteit, dag en tijd.","writing":true},{"type":"open","q":"Een collega vraagt waarom je deze opleiding volgt. Geef een reden.","spoken":"Een collega vraagt waarom je deze opleiding volgt. Geef een reden.","show":"Ik wil later in de zorg werken. Daarom volg ik deze opleiding.","examples":["Ik wil beter Nederlands spreken, want ik zoek werk."],"why":"Geef een begrijpelijke reden.","writing":false},{"type":"open","q":"Schrijf een felicitatie aan een collega met een nieuwe baan. Wens hem succes.","spoken":"Schrijf een felicitatie aan een collega met een nieuwe baan. Wens hem succes.","show":"Gefeliciteerd met je nieuwe baan! Veel succes maandag.","examples":["Wat leuk dat je een nieuwe baan hebt! Ik wens je veel succes."],"why":"Feliciteer en wens succes.","writing":true},{"type":"open","q":"Je vriend stelt zaterdag voor, maar je werkt. Doe een ander voorstel.","spoken":"Je vriend stelt zaterdag voor, maar je werkt. Doe een ander voorstel.","show":"Zaterdag moet ik werken. Kunnen we zondag afspreken?","examples":["Ik kan zaterdag niet. Zullen we vrijdagavond gaan?"],"why":"Leg uit waarom zaterdag niet kan en stel een alternatief voor.","writing":false}]};
 const $=id=>document.getElementById(id);
-let level="basis",index=0,correct=0,answered=false,chosenTiles=[];
-function spokenQuestion(item){if(item.spoken)return item.spoken;const quote=item.q.match(/[“"]([^”"]+)[”"]/);if(quote)return quote[1];return item.q.split("\n").map(s=>s.replace(/^[^:]{1,24}:\s*/,"").replace(/^[^\p{L}\p{N}]+/u,"").trim()).filter(Boolean).slice(-1)[0]||item.q}
+let level="basis",index=0,correct=0,answered=false,chosenTiles=[],reviewed=0,openGood=0,openWrong=0,contextLang=new URLSearchParams(location.search).get("taal")==="es"?"es":"en",finished=false;
+function renderContext(){const item=bank[level][index];const visible=!finished&&!!item.context;$("context-support").hidden=!visible;if(!visible)return;
+ $("context-text").textContent=item.context[contextLang]||item.context.en;$("context-emoji").textContent=item.context.emoji||"";$("context-text").lang=contextLang;$("context-label").textContent=contextLang==="es"?"Situación":"Situation";$("context-label").lang=contextLang;for(const lng of ["en","es"]){$("context-"+lng).setAttribute("aria-pressed",String(contextLang===lng));}
+}
+function updateTaskLanguage(){
+ const item=bank[level][index],label=$("answer-area").querySelector("label");
+ if(label){label.textContent=item.type==="open"?(item.writing?"Schrijf je antwoord:":"Geef hardop antwoord. Je kunt eventueel notities maken:"):"Vul het voorzetsel in:";label.lang="nl";}
+ if(item.type==="open"){$("check").textContent="Bekijk voorbeeld";const note=$("answer-area").querySelector(".open-note");if(note){note.textContent="Er zijn meerdere goede antwoorden mogelijk.";note.lang="nl";}}
+}
+for(const lng of ["en","es"]){$("context-"+lng).addEventListener("click",()=>{contextLang=lng;renderContext();makePrint();updateTaskLanguage();});}
+function displayText(text){return String(text??"").replace(/\\/g,"").replace(/["“”„«»]/g,"")}
+function spokenQuestion(item){
+ if(item.spoken)return item.spoken;
+ const quoted=item.q.match(/[“"]([^”"]+)[”"]/);
+ if(quoted)return quoted[1];
+ return item.q.split("\n").map(s=>s.replace(/^[^:]{1,24}:\s*/,"").replace(/^[^\p{L}\p{N}]+/u,"").trim()).filter(Boolean).slice(-1)[0]||item.q;
+}
 function say(text,slow){
+ text=displayText(text);
  if(window.TouwTaalSpeech){window.TouwTaalSpeech.play(text,{slow:!!slow,statusElement:$("audio-status")});return;}
-if(!String(text||"").trim())return;if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){$("audio-status").textContent="Audio is niet beschikbaar op dit apparaat. Lees de zin op het scherm.";return}const syn=window.speechSynthesis;syn.cancel();const u=new window.SpeechSynthesisUtterance(String(text).replace(/[_]{2,}/g," ").replace(/\s+/g," ").trim());u.lang="nl-NL";u.rate=slow?0.55:1.0;const voices=syn.getVoices();u.voice=voices.find(v=>v.lang.toLowerCase()==="nl-nl")||voices.find(v=>v.lang.toLowerCase().startsWith("nl"))||null;$("audio-status").textContent="";syn.speak(u)}
-function listenButton(text,label,slow){const b=document.createElement("button");b.type="button";b.className="sound-button";b.textContent=slow?"▶ Langzaam":"🔊 Luister";b.setAttribute("aria-label",label);b.title=label;b.addEventListener("click",()=>say(typeof text==="function"?text():text,slow));return b}
+
+ if(!text||!String(text).trim())return;
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+  $("audio-status").textContent="Audio is niet beschikbaar op dit apparaat. Lees de zin op het scherm.";return;
+ }
+ const synth=window.speechSynthesis;synth.cancel();
+ const speech=new window.SpeechSynthesisUtterance(String(text).replace(/[_]{2,}/g," ").replace(/\s+/g," ").trim());
+ speech.lang="nl-NL";speech.rate=slow?0.55:1.0;
+ const voices=synth.getVoices();const dutch=voices.find(v=>v.lang.toLowerCase()==="nl-nl")||voices.find(v=>v.lang.toLowerCase().startsWith("nl"));
+ if(dutch)speech.voice=dutch;
+ $("audio-status").textContent="";
+ synth.speak(speech);
+}
+function listenButton(getText,label,slow){
+ const b=document.createElement("button");b.type="button";b.className="sound-button";
+ b.textContent=slow?"▶ Langzaam":"🔊 Luister";
+ b.setAttribute("aria-label",label);b.title=label;
+ b.addEventListener("click",()=>say(typeof getText==="function"?getText():getText,slow));
+ return b;
+}
 function norm(v){return v.trim().toLocaleLowerCase("nl-NL").replace(/[.!?]+$/,"").replace(/\s+/g," ")}
 function showProgress(value){const pct=Math.round(value/bank[level].length*100);$("fillbar").style.width=pct+"%";$("progress").setAttribute("aria-valuenow",String(pct))}
-function valid(item){if(item.type==="choice")return item.options[item.good];if(item.type==="fill")return item.show;return item.answer.join(" ")}
+function valid(item){if(item.type==="choice")return displayText(item.options[item.good]);if(item.type==="fill"||item.type==="open")return item.show;return item.answer.join(" ")}
 function mark(ok,item){
  if(answered)return;answered=true;if(ok)correct++;
  $("feedback").textContent=(ok?"Goed! ":"Nog niet. Goed is: "+valid(item)+". ")+item.why;
- const audiobox=document.createElement("div");audiobox.className="correct-audio";audiobox.append(listenButton(valid(item),"Luister naar het goede antwoord",false));$("feedback").append(audiobox);
+ const audio=document.createElement("div");audio.className="correct-audio";audio.append(listenButton(valid(item),"Luister naar het goede antwoord",false));$("feedback").append(audio);
  $("next").disabled=false;$("check").hidden=true;
 }
 function show(){
- const items=bank[level],item=items[index];answered=false;chosenTiles=[];
+ const items=bank[level],item=items[index];answered=false;chosenTiles=[];finished=false;renderContext();
  $("step").textContent="Vraag "+(index+1)+" van "+items.length;showProgress(index);
- $("prompt").textContent=item.q;$("prompt-audio").replaceChildren(listenButton(()=>spokenQuestion(item),"Luister naar de uitspraak",false),listenButton(()=>spokenQuestion(item),"Luister langzaam",true));$("audio-status").textContent="";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===items.length-1?"Bekijk resultaat":"Volgende vraag";$("check").hidden=true;
+ $("prompt").textContent=displayText(item.q);$("prompt-audio").replaceChildren(listenButton(()=>spokenQuestion(item),"Luister naar de uitspraak",false),listenButton(()=>spokenQuestion(item),"Luister langzaam",true));$("audio-status").textContent="";$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===items.length-1?"Bekijk resultaat":"Volgende vraag";$("check").hidden=true;$("check").textContent="Controleer";
  const zone=$("answer-area");zone.replaceChildren();
  if(item.type==="choice"){
-  const buttons=[];item.options.forEach((option,n)=>{const row=document.createElement("div");row.className="answer-row";const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=option;buttons.push(b);
+  const buttons=[];
+  item.options.forEach((option,n)=>{
+   const row=document.createElement("div");row.className="answer-row";
+   const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=displayText(option);buttons.push(b);
    b.addEventListener("click",()=>{if(answered)return;const ok=n===item.good;buttons.forEach((k,i)=>{k.disabled=true;k.classList.toggle("correct",i===item.good);k.classList.toggle("wrong",i===n&&!ok)});mark(ok,item)});
-   row.append(b,listenButton(option,"Luister naar antwoord "+(n+1),false));zone.append(row)});
+   row.append(b,listenButton(option,"Luister naar antwoord "+(n+1),false));zone.append(row);
+  });
  }else if(item.type==="fill"){
-  const label=document.createElement("label");label.htmlFor="written-answer";label.textContent="Vul het woord in:";zone.append(label);
+  const label=document.createElement("label");label.htmlFor="written-answer";label.textContent="Vul het voorzetsel in:";zone.append(label);
   const input=document.createElement("input");input.id="written-answer";input.className="fill";input.type="text";input.autocomplete="off";input.spellcheck=false;zone.append(input);
   $("check").hidden=false;$("check").disabled=false;
   input.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!answered){ev.preventDefault();$("check").click()}});
-  zone.append(listenButton(()=>input.value,"Luister naar jouw antwoord",false));
+  zone.append(listenButton(()=>input.value,"Luister naar wat je hebt ingevuld",false));
+ }else if(item.type==="open"){
+ const label=document.createElement("label");label.className="open-label";label.htmlFor="open-response";zone.append(label);
+ const input=document.createElement("textarea");input.id="open-response";input.className="open-answer";input.rows=3;input.lang="nl";input.spellcheck=false;input.autocomplete="off";zone.append(input);
+ zone.append(listenButton(()=>input.value,"Luister naar jouw antwoord",false));
+ const note=document.createElement("p");note.className="hint open-note";zone.append(note);
+ $("check").hidden=false;$("check").disabled=false;updateTaskLanguage();
  }else{
   const label=document.createElement("p");label.className="hint";label.textContent="Tik op de woorden. Maak de zin of vraag.";zone.append(label);
   const out=document.createElement("div");out.className="ordered";out.id="ordered-text";out.textContent="Tik op de woorden.";zone.append(out);
@@ -98,27 +156,45 @@ function show(){
  }
 }
 function check(){if(answered)return;const item=bank[level][index];if(item.type==="choice")return;
+ if(item.type==="open"){
+  const input=$("open-response");
+  if(item.writing&&!input.value.trim()){$("feedback").textContent="Schrijf eerst je antwoord.";return;}
+  $("check").hidden=true;$("next").disabled=true;
+  if(input)input.readOnly=true;
+  if(!window.TouwTaalOpenReview){$("feedback").textContent="De antwoordcontrole is nu niet beschikbaar.";return;}
+  window.TouwTaalOpenReview.show({
+   container:$("feedback"),lang:"nl",answer:input?input.value:"",
+   examples:[item.show,...(item.examples||[])],
+   criteria:item.why,
+   listen:sentence=>listenButton(sentence,"Luister naar het voorbeeldantwoord",false),
+   onVote:ok=>{reviewed++;if(ok)openGood++;else openWrong++;answered=true;$("next").disabled=false;}
+  });
+  return;
+ }
  let ok=false;
  if(item.type==="fill"){const input=$("written-answer");if(!input.value.trim()){$("feedback").textContent="Vul eerst een woord in.";return}ok=item.answers.map(norm).includes(norm(input.value));input.disabled=true}
  else{if(chosenTiles.length!==item.tiles.length){$("feedback").textContent="Gebruik eerst alle woorden.";return}ok=chosenTiles.map(x=>x.word).join(" ")===item.answer.join(" ");}
  mark(ok,item);
 }
 function finish(){
+ finished=true;renderContext();
  $("step").textContent="Klaar!";showProgress(bank[level].length);
- $("prompt").textContent="Je hebt "+correct+" van de "+bank[level].length+" vragen goed beantwoord.";
+ const closed=bank[level].filter(x=>x.type!=="open").length;
+ $("prompt").textContent="Goed: "+(correct+openGood)+" · Fout: "+((closed-correct)+openWrong)+" · Open antwoorden beoordeeld: "+reviewed+". (Gesloten: "+correct+"/"+closed+" goed.)";
+ $("prompt-audio").replaceChildren();$("audio-status").textContent="";
  $("answer-area").replaceChildren();$("feedback").textContent="Wil je verder oefenen? Kies een andere moeilijkheid of begin opnieuw.";
  $("next").disabled=true;$("check").hidden=true;
 }
-function start(next){level=next;index=0;correct=0;answered=false;document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===next)));makePrint();show();}
+function start(next){level=next;index=0;correct=0;reviewed=0;openGood=0;openWrong=0;answered=false;document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===next)));makePrint();show();}
 function makePrint(){
  const titles={basis:"1 · Basis",gemiddeld:"2 · Gemiddeld",uitdaging:"3 · Uitdaging"};
  $("print-level").textContent=titles[level];$("print-questions").replaceChildren();
  bank[level].forEach((item,n)=>{
   const block=document.createElement("div");block.className="print-question";
-  const q=document.createElement("p");const strong=document.createElement("strong");strong.textContent=(n+1)+". ";q.append(strong,document.createTextNode(item.q));block.append(q);
-  if(item.type==="choice"){const options=document.createElement("div");options.className="print-options";item.options.forEach((c,i)=>{const span=document.createElement("span");span.textContent="◯ "+c;options.append(span)});block.append(options)}
+  const q=document.createElement("p");const strong=document.createElement("strong");strong.textContent=(n+1)+". ";q.append(strong,document.createTextNode((item.context?item.context[contextLang]+"\n":"")+displayText(item.q)));block.append(q);
+  if(item.type==="choice"){const options=document.createElement("div");options.className="print-options";item.options.forEach((c,i)=>{const span=document.createElement("span");span.textContent="◯ "+displayText(c);options.append(span)});block.append(options)}
   else if(item.type==="order"){const text=document.createElement("p");text.textContent=item.tiles.join(" · ");block.append(text);const line=document.createElement("div");line.className="print-line";block.append(line)}
-  else{const line=document.createElement("div");line.className="print-line";block.append(line)}
+  else{const line=document.createElement("div");line.className="print-line";block.append(line);if(item.writing){const second=line.cloneNode();block.append(second)}}
   $("print-questions").append(block);
  });
 }
@@ -126,7 +202,7 @@ document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",
 $("check").addEventListener("click",check);
 $("next").addEventListener("click",()=>{if(!answered)return;if(index===bank[level].length-1)finish();else{index++;show()}});
 $("retry").addEventListener("click",()=>start(level));
-$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-werk-vrije-tijd&niveau="+encodeURIComponent(level)});
-const requested=new URLSearchParams(location.search).get("niveau");start(requested&&bank[requested]?requested:"basis");
+$("print").addEventListener("click",()=>{location.href="../../werkblad.html?oefening=a2-werk-vrije-tijd&niveau="+encodeURIComponent(level)+"&taal="+encodeURIComponent(contextLang)});
+const requested=new URLSearchParams(location.search).get("niveau");start(Object.hasOwn(bank,requested)?requested:"basis");
 })();
 </script></body></html>
