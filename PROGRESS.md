@@ -1,6 +1,6 @@
 # TouwTaal NT2 — ontwikkelchecklist
 
-Bijgewerkt: 2026-12-22. Dit is een ontwikkelregister, geen verklaring van volledige ERK-dekking. Geen privébronmateriaal opnemen. Docentgoedkeuring alleen na expliciete goedkeuring. Statussen: ontbreekt, gedeeltelijk uitgewerkt, inhoudelijk compleet, didactisch gecontroleerd, technisch gecontroleerd, gepubliceerd, door docent goedgekeurd. Noteer afzonderlijk statische tests en live tests.
+Bijgewerkt: 2026-12-23. Dit is een ontwikkelregister, geen verklaring van volledige ERK-dekking. Geen privébronmateriaal opnemen. Docentgoedkeuring alleen na expliciete goedkeuring. Statussen: ontbreekt, gedeeltelijk uitgewerkt, inhoudelijk compleet, didactisch gecontroleerd, technisch gecontroleerd, gepubliceerd, door docent goedgekeurd. Noteer afzonderlijk statische tests en live tests.
 
 ## Richtverdeling
 B1 50%, A2 35%, A1 15% over opeenvolgende rondes. Directe opdrachten gaan voor. Alfa, B2, C1 en C2 niet uitbreiden in deze fase.
@@ -49,3 +49,8 @@ Eerdere inventarisatie: 8 themamodules, 240 vragen; 8/8 met gevarieerde oefenvor
 | 15 grammatica-ingangen | gedeeltelijk uitgewerkt |
 
 Volgende rondes: voeg afzonderlijke communicatieve en grammaticale leerdoelen toe aan dit register na verificatie met de officiële leerdoelen en feitelijke bestanden. Markeer geen niveau als volledig zonder volledige doelcontrole. Live B1-module kon op 2026-12-21 niet worden opgehaald via de webcontrole (Internal Error); GitHub-bestanden zijn wel teruggelezen. 
+
+## Gerichte correcties 2026-12-23
+- B1 vaste voorzetsels: drie vragen verbeterd (hoofdletter in modelzin, twee antwoordverklappende formuleringen verwijderd). Vraagbank statisch gecontroleerd: 3 × 10 vragen en geldige meerkeuze-indexen. Geen volledige didactische of browsergoedkeuring.
+- Eerdere correcties van invulinstructies bij onregelmatige en scheidbare werkwoorden behouden; onregelmatige module teruggelezen en juiste instructie en thuiskomen bevestigd.
+- Volgende uitbreiding: vaste voorzetsels deel 2; afzonderlijke A1/A2-doelen na broncontrole. Woordzoekers niet gewijzigd.
